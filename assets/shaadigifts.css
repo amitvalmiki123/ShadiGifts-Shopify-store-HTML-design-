@@ -6380,12 +6380,14 @@ body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section
   #header-component .header__drawer {
     position: absolute;
     z-index: 5;
-    inset-block-start: 50%;
+    inset-block: 0;
     inset-inline-end: 0;
     display: flex !important;
+    height: 44px;
     min-height: 44px;
     align-items: center;
-    transform: translateY(-50%);
+    margin-block: auto;
+    transform: none;
   }
 
   #header-component .header__column--right {
@@ -7087,4 +7089,14 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   #MainContent .sg-collections-page__toolbar {
     padding: 14px;
   }
+}
+
+/* A transformed header trigger creates a containing block for fixed drawers.
+   Keep all drawer ancestors free of transform/filter-based containing blocks. */
+#header-component .header__drawer,
+#header-component .header__drawer > header-drawer {
+  transform: none !important;
+  filter: none !important;
+  perspective: none !important;
+  will-change: auto !important;
 }
