@@ -14,38 +14,6 @@
         "hero_cta_link": "/pages/planner"
       }
     },
-    "sg_home_after_hero_banner": {
-      "type": "sg-home-after-hero-banner",
-      "blocks": {
-        "budget_under_1000": {
-          "type": "budget_range",
-          "settings": {
-            "label": "Under ₹1,000",
-            "link": "/collections/all?filter.v.price.lte=1000"
-          }
-        },
-        "budget_1000_2500": {
-          "type": "budget_range",
-          "settings": {
-            "label": "₹1,000 – ₹2,500",
-            "link": "/collections/all?filter.v.price.gte=1000&filter.v.price.lte=2500"
-          }
-        },
-        "budget_over_2500": {
-          "type": "budget_range",
-          "settings": {
-            "label": "Above ₹2,500",
-            "link": "/collections/all?filter.v.price.gte=2500"
-          }
-        }
-      },
-      "block_order": [
-        "budget_under_1000",
-        "budget_1000_2500",
-        "budget_over_2500"
-      ],
-      "settings": {}
-    },
     "sg_home_collections": {
       "type": "sg-home-collections",
       "blocks": {
@@ -149,11 +117,56 @@
         "whatsapp_number": "+919876543210",
         "expert_label": "Talk to an Expert"
       }
+    },
+    "sg_home_occasion_promo": {
+      "type": "sg-home-occasion-promo",
+      "settings": {
+        "promos_aria_label": "Shop gifts by occasion",
+        "occasion_promo_heading": "For Every Occasion",
+        "occasion_links_aria_label": "Gift occasions"
+      }
+    },
+    "sg_home_budget_promo": {
+      "type": "sg-home-budget-promo",
+      "blocks": {
+        "budget_under_1000": {
+          "type": "budget_range",
+          "settings": {
+            "label": "Under ₹1,000",
+            "link": "/collections/all?filter.v.price.lte=1000"
+          }
+        },
+        "budget_1000_2500": {
+          "type": "budget_range",
+          "settings": {
+            "label": "₹1,000 – ₹2,500",
+            "link": "/collections/all?filter.v.price.gte=1000&filter.v.price.lte=2500"
+          }
+        },
+        "budget_over_2500": {
+          "type": "budget_range",
+          "settings": {
+            "label": "Above ₹2,500",
+            "link": "/collections/all?filter.v.price.gte=2500"
+          }
+        }
+      },
+      "block_order": [
+        "budget_under_1000",
+        "budget_1000_2500",
+        "budget_over_2500"
+      ],
+      "settings": {
+        "promos_aria_label": "Shop gifts by budget",
+        "budget_promo_heading": "For Every Budget",
+        "budget_links_aria_label": "Shop gifts by budget"
+      }
     }
   },
   "order": [
     "sg_home_hero",
-    "sg_home_after_hero_banner",
+    "sg_home_occasion_promo",
+    "sg_home_budget_promo",
     "sg_home_collections",
     "sg_home_why_choose"
   ]

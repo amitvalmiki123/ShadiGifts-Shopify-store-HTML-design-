@@ -1,0 +1,42 @@
+<div class="sg-home-ref" id="sg-home-occasion-{{ section.id }}" data-sg-home-occasion {{ section.shopify_attributes }}>
+  <section class="sg-home-ref__container sg-home-ref__promo-slot" aria-label="{{ section.settings.promos_aria_label | escape }}">
+    <article class="sg-home-ref__promo sg-home-ref__promo--occasion">
+      <span class="sg-home-ref__promo-icon" aria-hidden="true">{% render 'sg-icon', name: 'gift' %}</span>
+      <div class="sg-home-ref__promo-copy">
+        {%- if section.settings.occasion_promo_heading != blank -%}<h2>{{ section.settings.occasion_promo_heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.occasion_collection_one != blank or section.settings.occasion_collection_two != blank or section.settings.occasion_collection_three != blank -%}
+          <nav class="sg-home-ref__promo-links" aria-label="{{ section.settings.occasion_links_aria_label | escape }}">
+            {%- if section.settings.occasion_collection_one != blank -%}<a href="{{ section.settings.occasion_collection_one.url | escape }}">{{ section.settings.occasion_collection_one.title | escape }}</a>{%- endif -%}
+            {%- if section.settings.occasion_collection_two != blank -%}<a href="{{ section.settings.occasion_collection_two.url | escape }}">{{ section.settings.occasion_collection_two.title | escape }}</a>{%- endif -%}
+            {%- if section.settings.occasion_collection_three != blank -%}<a href="{{ section.settings.occasion_collection_three.url | escape }}">{{ section.settings.occasion_collection_three.title | escape }}</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
+      </div>
+      <div class="sg-home-ref__promo-art sg-home-ref__promo-art--occasion" aria-hidden="true">
+        {%- if section.settings.occasion_banner_image != blank -%}
+          {{ section.settings.occasion_banner_image | image_url: width: 480 | image_tag: class: 'sg-home-ref__promo-image', widths: '240, 360, 480', sizes: '150px', loading: 'lazy', alt: '' }}
+        {%- else -%}
+          <img class="sg-home-ref__promo-image" src="{{ 'sg-personalization-potli.jpg' | asset_url }}" alt="" width="480" height="420" loading="lazy">
+        {%- endif -%}
+      </div>
+    </article>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "SG · For every occasion",
+  "tag": "div",
+  "class": "section-wrapper sg-home-reference-section sg-home-occasion-section",
+  "settings": [
+    { "type": "text", "id": "promos_aria_label", "label": "Accessibility label", "default": "Shop gifts by occasion" },
+    { "type": "text", "id": "occasion_promo_heading", "label": "Heading", "default": "For Every Occasion" },
+    { "type": "text", "id": "occasion_links_aria_label", "label": "Collection links accessibility label", "default": "Gift occasions" },
+    { "type": "collection", "id": "occasion_collection_one", "label": "Occasion collection one" },
+    { "type": "collection", "id": "occasion_collection_two", "label": "Occasion collection two" },
+    { "type": "collection", "id": "occasion_collection_three", "label": "Occasion collection three" },
+    { "type": "image_picker", "id": "occasion_banner_image", "label": "Occasion banner photograph" }
+  ],
+  "presets": [{ "name": "SG · For every occasion" }]
+}
+{% endschema %}

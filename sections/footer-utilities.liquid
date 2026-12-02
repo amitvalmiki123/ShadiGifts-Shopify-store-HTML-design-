@@ -27,28 +27,21 @@
 
     {%- liquid
       assign sg_utility_menu = section.settings.utility_menu
-      assign sg_render_utility_links = false
-      if sg_utility_menu != blank and sg_utility_menu.links != blank
-        assign sg_render_utility_links = true
-      elsif shop.policies.size > 0
-        assign sg_render_utility_links = true
-      endif
+      assign sg_privacy_url = shop.policies.privacy_policy.url | default: '/policies/privacy-policy'
+      assign sg_terms_url = shop.policies.terms_of_service.url | default: '/policies/terms-of-service'
     -%}
-    {%- if sg_render_utility_links -%}
-      <nav class="sg-footer-utilities__nav" aria-label="{{ section.settings.utility_menu_aria_label | escape }}">
-        <ul role="list">
-          {%- if sg_utility_menu != blank and sg_utility_menu.links != blank -%}
-            {%- for link in sg_utility_menu.links -%}
-              <li><a href="{{ link.url | escape }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
-            {%- endfor -%}
-          {%- else -%}
-            {%- for policy in shop.policies -%}
-              {%- if policy != blank -%}<li><a href="{{ policy.url | escape }}">{{ policy.title | escape }}</a></li>{%- endif -%}
-            {%- endfor -%}
-          {%- endif -%}
-        </ul>
-      </nav>
-    {%- endif -%}
+    <nav class="sg-footer-utilities__nav" aria-label="{{ section.settings.utility_menu_aria_label | escape }}">
+      <ul role="list">
+        {%- if sg_utility_menu != blank and sg_utility_menu.links != blank -%}
+          {%- for link in sg_utility_menu.links -%}
+            <li><a href="{{ link.url | escape }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        {%- else -%}
+          <li><a href="{{ sg_privacy_url | escape }}">Privacy Policy</a></li>
+          <li><a href="{{ sg_terms_url | escape }}">Terms &amp; Conditions</a></li>
+        {%- endif -%}
+      </ul>
+    </nav>
 
     {%- if section.blocks.size > 0 -%}
       <div class="sg-footer-utilities__blocks">{% content_for 'blocks' %}</div>
@@ -87,7 +80,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 10px 22px;
+    gap: 10px 0;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -102,6 +95,12 @@
     color: var(--color-foreground);
     text-decoration: underline;
     text-underline-offset: 3px;
+  }
+
+  .sg-footer-utilities__nav li + li {
+    margin-inline-start: 22px;
+    padding-inline-start: 22px;
+    border-inline-start: 1px solid rgba(139, 116, 94, .55);
   }
 
   .sg-footer-utilities__blocks {
@@ -129,6 +128,12 @@
     .sg-footer-utilities__nav ul {
       justify-content: center;
       gap: 8px 16px;
+    }
+
+    .sg-footer-utilities__nav li + li {
+      margin-inline-start: 0;
+      padding-inline-start: 0;
+      border-inline-start: 0;
     }
 
     .sg-footer-utilities__blocks {
@@ -189,8 +194,7 @@
     {
       "type": "richtext",
       "id": "utility_text",
-      "label": "Utilities text",
-      "default": "<p>We curate, personalize, package and deliver your wedding gifts — on time, at your venue, anywhere in the world.</p>"
+      "label": "Utilities text"
     },
     {
       "type": "link_list",

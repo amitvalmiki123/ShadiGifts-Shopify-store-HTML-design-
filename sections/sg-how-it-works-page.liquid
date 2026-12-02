@@ -2,13 +2,17 @@
   assign sg_how_heading = section.settings.heading | default: page.title
   assign sg_how_image_alt = section.settings.hero_image_alt | default: section.settings.hero_image.alt | default: sg_how_heading
   assign sg_how_cta_link = section.settings.cta_link | default: pages.planner.url
+  assign sg_promise_image_alt = section.settings.promise_image_alt | default: 'A ShaadiGifts consultant helping a family choose wedding gifts'
   assign sg_step_count = 0
   assign sg_faq_count = 0
+  assign sg_promise_count = 0
   for block in section.blocks
     if block.type == 'step'
       assign sg_step_count = sg_step_count | plus: 1
     elsif block.type == 'faq'
       assign sg_faq_count = sg_faq_count | plus: 1
+    elsif block.type == 'promise'
+      assign sg_promise_count = sg_promise_count | plus: 1
     endif
   endfor
 -%}
@@ -36,6 +40,40 @@
       {%- endif -%}
     </div>
   </header>
+
+  {%- if sg_promise_count > 0 -%}
+    <section class="sg-how-page__promises sg-section" aria-labelledby="sg-how-page-promises-{{ section.id }}">
+      <div class="sg-shell-width">
+        <header class="sg-section-heading">
+          {%- if section.settings.promises_eyebrow != blank -%}<p class="sg-eyebrow">{{ section.settings.promises_eyebrow | escape }}</p>{%- endif -%}
+          <h2 id="sg-how-page-promises-{{ section.id }}">{{ section.settings.promises_heading | escape }}</h2>
+          {%- if section.settings.promises_description != blank -%}<p class="sg-section-heading__description">{{ section.settings.promises_description | escape }}</p>{%- endif -%}
+        </header>
+        <div class="sg-how-page__promise-panel">
+          <figure class="sg-how-page__promise-media">
+            {%- if section.settings.promise_image != blank -%}
+              {{ section.settings.promise_image | image_url: width: 1200 | image_tag: class: 'sg-how-page__promise-image', widths: '480, 720, 960, 1200', sizes: '(min-width: 900px) 40vw, 100vw', loading: 'lazy', alt: sg_promise_image_alt }}
+            {%- else -%}
+              <img class="sg-how-page__promise-image" src="{{ 'sg-home-consultation.jpg' | asset_url }}" alt="{{ sg_promise_image_alt | escape }}" width="1200" height="600" loading="lazy">
+            {%- endif -%}
+          </figure>
+          <div class="sg-how-page__promise-list">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'promise' -%}
+                <article class="sg-how-page__promise" {{ block.shopify_attributes }}>
+                  <span class="sg-how-page__promise-icon" aria-hidden="true">{% render 'sg-icon', name: block.settings.icon %}</span>
+                  <div>
+                    <h3>{{ block.settings.heading | escape }}</h3>
+                    {%- if block.settings.description != blank -%}<p>{{ block.settings.description | escape }}</p>{%- endif -%}
+                  </div>
+                </article>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        </div>
+      </div>
+    </section>
+  {%- endif -%}
 
   {%- if sg_step_count > 0 -%}
     <section class="sg-how-page__steps sg-section" aria-labelledby="sg-how-page-steps-{{ section.id }}">
@@ -115,6 +153,11 @@
     { "type": "richtext", "id": "intro", "label": "Introduction", "info": "If blank, the page's Shopify content is shown instead." },
     { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
     { "type": "text", "id": "hero_image_alt", "label": "Hero image alt text" },
+    { "type": "text", "id": "promises_eyebrow", "label": "Promise eyebrow", "default": "The ShaadiGifts promise" },
+    { "type": "text", "id": "promises_heading", "label": "Promise section heading", "default": "Thoughtful gifting, made simple" },
+    { "type": "textarea", "id": "promises_description", "label": "Promise introduction", "default": "From the first choice to the final delivery, we take care of the details." },
+    { "type": "image_picker", "id": "promise_image", "label": "Promise section photograph" },
+    { "type": "text", "id": "promise_image_alt", "label": "Promise photograph alt text", "default": "A ShaadiGifts consultant helping a family choose wedding gifts" },
     { "type": "text", "id": "steps_eyebrow", "label": "Steps eyebrow", "default": "The process" },
     { "type": "text", "id": "steps_heading", "label": "Steps heading", "default": "A simple path to thoughtful gifting" },
     { "type": "textarea", "id": "steps_description", "label": "Steps introduction" },
@@ -128,6 +171,25 @@
     { "type": "url", "id": "cta_link", "label": "CTA link", "info": "Leave blank to use the selected planner page, if available." }
   ],
   "blocks": [
+    {
+      "type": "promise",
+      "name": "How-it-works promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "cursor",
+          "options": [
+            { "value": "cursor", "label": "You choose" },
+            { "value": "gift", "label": "We pack" },
+            { "value": "truck", "label": "We deliver" }
+          ]
+        },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "You Choose" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Explore and select from curated gifts" }
+      ]
+    },
     {
       "type": "step",
       "name": "Process step",
@@ -150,6 +212,9 @@
     {
       "name": "SG · How it works page",
       "blocks": [
+        { "type": "promise", "settings": { "icon": "cursor", "heading": "You Choose", "description": "Explore and select from curated gifts" } },
+        { "type": "promise", "settings": { "icon": "gift", "heading": "We Pack", "description": "Premium, ready-to-gift packaging" } },
+        { "type": "promise", "settings": { "icon": "truck", "heading": "We Deliver", "description": "On time, anywhere you need" } },
         { "type": "step", "settings": { "heading": "Browse and explore", "description": "Explore the available gifts and save the items you like to a wishlist." } },
         { "type": "step", "settings": { "heading": "Share your requirements", "description": "Tell us about your date, location, guest groups, functions and budget." } },
         { "type": "step", "settings": { "heading": "Review your proposal", "description": "A gifting specialist prepares a tailored proposal with quantities and personalisation options." } },

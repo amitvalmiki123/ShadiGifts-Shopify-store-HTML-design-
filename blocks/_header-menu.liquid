@@ -96,13 +96,14 @@
     {% capture children %}
       {% for link in menu.links %}
         {% liquid
+          assign sg_menu_link_handle = link.title | handleize
           assign sg_menu_has_submenu = false
           if link.links != blank
             assign sg_menu_has_submenu = true
           endif
         %}
         <li
-          class="menu-list__list-item"
+          class="menu-list__list-item{% if template.name == 'index' and sg_menu_link_handle == 'contact' %} sg-home-contact-link{% endif %}"
           on:blur="/deactivate"
           on:pointerenter="/activate"
           on:pointerleave="/deactivate"

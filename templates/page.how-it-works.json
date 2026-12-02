@@ -3,6 +3,30 @@
     "main": {
       "type": "sg-how-it-works-page",
       "blocks": {
+        "promise_you_choose": {
+          "type": "promise",
+          "settings": {
+            "icon": "cursor",
+            "heading": "You Choose",
+            "description": "Explore and select from curated gifts"
+          }
+        },
+        "promise_we_pack": {
+          "type": "promise",
+          "settings": {
+            "icon": "gift",
+            "heading": "We Pack",
+            "description": "Premium, ready-to-gift packaging"
+          }
+        },
+        "promise_we_deliver": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "heading": "We Deliver",
+            "description": "On time, anywhere you need"
+          }
+        },
         "step_explore": {
           "type": "step",
           "settings": {
@@ -33,6 +57,9 @@
         }
       },
       "block_order": [
+        "promise_you_choose",
+        "promise_we_pack",
+        "promise_we_deliver",
         "step_explore",
         "step_requirements",
         "step_proposal",
@@ -45,9 +72,15 @@
         "steps_description": "A clear, collaborative process with your preferences and celebration at its centre.",
         "cta_eyebrow": "Your celebration, thoughtfully considered",
         "cta_heading": "Ready to start planning?",
-        "cta_text": "Share a few details about your celebration and begin a conversation with our gifting team."
+        "cta_text": "Share a few details about your celebration and begin a conversation with our gifting team.",
+        "promises_eyebrow": "The ShaadiGifts promise",
+        "promises_heading": "Thoughtful gifting, made simple",
+        "promises_description": "From the first choice to the final delivery, we take care of the details.",
+        "promise_image_alt": "A ShaadiGifts consultant helping a family choose wedding gifts"
       }
     }
   },
-  "order": ["main"]
+  "order": [
+    "main"
+  ]
 }

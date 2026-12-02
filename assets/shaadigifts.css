@@ -6264,3 +6264,337 @@ body.template-index #header-component .sg-header-quick-links__menu:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The homepage's occasion and budget cards are separate editor sections, but
+   stay side-by-side in the same desktop row just like the supplied reference. */
+body.template-index #MainContent:has(.sg-home-ref__hero) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 18px;
+  row-gap: 0;
+  align-content: start;
+}
+
+body.template-index #MainContent:has(.sg-home-ref__hero) > .shopify-section {
+  min-width: 0;
+  grid-column: 1 / -1;
+}
+
+body.template-index #MainContent:has(.sg-home-ref__hero) > .shopify-section:has(.sg-home-ref__promo--occasion),
+body.template-index #MainContent:has(.sg-home-ref__hero) > .shopify-section:has(.sg-home-ref__promo--budget) {
+  grid-column: auto;
+}
+
+body.template-index #MainContent > .shopify-section.sg-home-occasion-section {
+  box-sizing: border-box;
+  padding-inline-start: clamp(15px, 1.75vw, 24px);
+}
+
+body.template-index #MainContent > .shopify-section.sg-home-budget-section {
+  box-sizing: border-box;
+  padding-inline-end: clamp(15px, 1.75vw, 24px);
+}
+
+body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section, .sg-home-budget-section) .sg-home-ref {
+  height: 100%;
+}
+
+body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section, .sg-home-budget-section) .sg-home-ref__promo-slot {
+  width: 100%;
+  max-width: none;
+  margin: 20px 0 0;
+}
+
+@media screen and (max-width: 749px) {
+  body.template-index #MainContent:has(.sg-home-ref__hero) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+
+  body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section, .sg-home-budget-section) {
+    padding-inline: 8px;
+  }
+
+  body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section, .sg-home-budget-section) .sg-home-ref__promo-slot {
+    margin-top: 15px;
+  }
+
+  body.template-index .sg-home-ref__promo {
+    min-height: 136px;
+    grid-template-columns: 25px minmax(0, 1fr) 38px;
+    gap: 4px;
+    padding: 9px 6px;
+    border-radius: 16px;
+  }
+
+  body.template-index .sg-home-ref__promo-icon {
+    width: 23px;
+    height: 23px;
+    margin-top: 1px;
+  }
+
+  body.template-index .sg-home-ref__promo-copy h2 {
+    margin-bottom: 5px;
+    font-size: clamp(.67rem, 3vw, 1.05rem);
+    line-height: 1.08;
+    white-space: normal;
+  }
+
+  body.template-index .sg-home-ref__promo-links a,
+  body.template-index .sg-home-ref__budget-links a {
+    min-height: 18px;
+    padding: 1px 3px;
+    font-size: clamp(.5rem, 2.2vw, .68rem);
+    line-height: 1.12;
+    white-space: normal;
+  }
+
+  body.template-index .sg-home-ref__promo-links a:first-child,
+  body.template-index .sg-home-ref__budget-links a:first-child {
+    padding-left: 0;
+  }
+
+  body.template-index .sg-home-ref__promo-links a + a::before,
+  body.template-index .sg-home-ref__budget-links a + a::before {
+    margin-right: 3px;
+  }
+
+  body.template-index .sg-home-ref__promo-art {
+    min-height: 48px;
+    align-self: end;
+    border-radius: 7px;
+  }
+}
+
+/* Desktop keeps Horizon's inline navigation and also exposes its native,
+   keyboard-accessible drawer trigger at the far right of the same header row. */
+@media screen and (min-width: 990px) {
+  #header-component .header__columns {
+    position: relative;
+  }
+
+  #header-component .header-menu {
+    display: flex !important;
+  }
+
+  #header-component .header__drawer {
+    position: absolute;
+    z-index: 5;
+    inset-block-start: 50%;
+    inset-inline-end: 0;
+    display: flex !important;
+    min-height: 44px;
+    align-items: center;
+    transform: translateY(-50%);
+  }
+
+  #header-component .header__column--right {
+    padding-inline-end: 54px;
+  }
+
+  #header-component header-drawer .menu-drawer-container > .header__icon--menu {
+    display: inline-flex !important;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0 !important;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: #321d29;
+    cursor: pointer;
+  }
+
+  #header-component header-drawer .header__icon--menu .header-drawer-icon,
+  #header-component header-drawer .header__icon--menu .header-drawer-icon svg {
+    width: 34px;
+    height: 34px;
+  }
+
+  #header-component .menu-drawer {
+    border-color: rgba(128, 103, 66, .22);
+    background: #fdf9f6;
+    color: #21191d;
+    box-shadow: 16px 0 48px rgba(44, 23, 36, .16);
+  }
+
+  #header-component .menu-drawer__menu-item {
+    border-radius: 12px;
+    color: #21191d;
+    font-family: var(--sg-body);
+    text-decoration: none;
+  }
+
+  #header-component .menu-drawer__menu-item--mainlist,
+  #header-component .menu-drawer__menu-item--parent {
+    color: #432136;
+    font-family: var(--sg-display), Georgia, serif;
+    font-weight: 600;
+  }
+
+  #header-component .menu-drawer__menu-item:hover,
+  #header-component .menu-drawer__menu-item:focus-visible,
+  #header-component .menu-drawer__menu-item--active {
+    background: #f7eeea;
+    color: #432136;
+  }
+
+  #header-component .menu-drawer__close-button {
+    color: #432136;
+  }
+
+  /* A touch-capable desktop can still receive data-menu-style="drawer" from
+     Horizon. Restore the same three-column desktop header in that case. */
+  #header-component[data-menu-style='drawer'] .header__columns {
+    --header-template-columns: var(--header-left) var(--header-center) var(--header-right) !important;
+    grid-template-areas: 'left center right' !important;
+    grid-template-columns: var(--header-template-columns) !important;
+    grid-column: auto !important;
+    column-gap: var(--gap-xl) !important;
+    padding-inline: 0 !important;
+  }
+
+  #header-component[data-menu-style='drawer'] .header__column {
+    display: flex !important;
+  }
+}
+
+/* Preserve the original three-step promise presentation on the dedicated
+   How It Works page, not as an extra section on the homepage. */
+.sg-how-page__promises {
+  padding-block: clamp(38px, 5vw, 68px);
+  background: #fffdfa;
+}
+
+.sg-how-page__promise-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  overflow: hidden;
+  border: 1px solid rgba(128, 103, 66, .22);
+  border-radius: 26px;
+  background: linear-gradient(115deg, #f7eeea, #fffdfa);
+  box-shadow: 0 10px 30px rgba(67, 33, 54, .055);
+}
+
+.sg-how-page__promise-media {
+  min-height: 310px;
+  margin: 0;
+  overflow: hidden;
+  border-inline-end: 1px solid rgba(128, 103, 66, .22);
+  background: #f2e6de;
+}
+
+.sg-how-page__promise-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 310px;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sg-how-page__promise-list {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-content: stretch;
+  padding: 12px clamp(18px, 3vw, 38px);
+}
+
+.sg-how-page__promise {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  align-items: center;
+  gap: 17px;
+  padding-block: 16px;
+}
+
+.sg-how-page__promise + .sg-how-page__promise {
+  border-top: 1px solid rgba(128, 103, 66, .22);
+}
+
+.sg-how-page__promise-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  color: #a38a50;
+}
+
+.sg-how-page__promise-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sg-how-page__promise h3 {
+  margin: 0 0 5px;
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  line-height: 1.2;
+}
+
+.sg-how-page__promise p {
+  margin: 0;
+  color: #5d4c50;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+
+@media screen and (max-width: 899px) {
+  .sg-how-page__promise-panel {
+    grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  }
+
+  .sg-how-page__promise-media,
+  .sg-how-page__promise-image {
+    min-height: 280px;
+  }
+
+  .sg-how-page__promise-list {
+    padding-inline: 18px;
+  }
+
+  .sg-how-page__promise {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .sg-how-page__promise-icon {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .sg-how-page__promise-panel {
+    grid-template-columns: minmax(0, 1fr);
+    border-radius: 22px;
+  }
+
+  .sg-how-page__promise-media,
+  .sg-how-page__promise-image {
+    min-height: 0;
+    height: 220px;
+    border-inline-end: 0;
+    border-block-end: 1px solid rgba(128, 103, 66, .22);
+  }
+
+  .sg-how-page__promise-list {
+    grid-template-rows: auto;
+    padding: 8px 18px;
+  }
+
+  .sg-how-page__promise {
+    padding-block: 15px;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  body.template-index #header-component .sg-home-contact-link {
+    display: none !important;
+  }
+}

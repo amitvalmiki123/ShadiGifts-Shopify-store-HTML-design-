@@ -1,214 +1,145 @@
-
-
 {% liquid
   if section.settings.background_color != blank
     render 'contrast-override', background_color: section.settings.background_color, section_id: section.id
   endif
+  assign footer_menu = section.settings.footer_menu
 %}
 
-<div
-  class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-></div>
-<div
-  class="section section--{{ section.settings.section_width }} sg-native-footer{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"
-  style="--sg-footer-accent: {{ section.settings.accent_color | default: '#E3C27A' | escape }};"
->
-  {% liquid
-    assign total_blocks = section.blocks.size
-
-    # Grid layout calculations
-    assign grid_columns = total_blocks | at_most: 5
-
-    # Keep a lone menu centered on the final desktop or tablet row.
-    assign last_row_count = total_blocks | minus: 1 | modulo: 5 | plus: 1
-    assign tablet_last_row_count = total_blocks | minus: 1 | modulo: 3 | plus: 1
-
-    assign has_isolated_grid_item_desktop = false
-    assign has_isolated_grid_item_tablet = false
-
-    if total_blocks > 5 and last_row_count == 1
-      assign has_isolated_grid_item_desktop = true
-    endif
-
-    if total_blocks > 3 and tablet_last_row_count == 1
-      assign has_isolated_grid_item_tablet = true
-    endif
-  %}
+<div class="section-background{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}"></div>
+<div class="section section--{{ section.settings.section_width }} sg-native-footer{% if section.settings.background_color != blank %} color-custom-{{ section.id }}{% endif %}">
   <div
-    class="
-      footer-content
-      spacing-style
-      {% if has_isolated_grid_item_desktop %}footer-content--isolated-grid-item-desktop{% endif %}
-      {% if has_isolated_grid_item_tablet %}footer-content--isolated-grid-item-tablet{% endif %}
-    "
-    style="
-      {%  render 'spacing-style', settings: section.settings %}
-      --footer-gap: {{ section.settings.gap }}px;
-      --grid-columns: {{ grid_columns }};
-      --last-row-count: {{ last_row_count }};
-      --tablet-last-row-count: {{ tablet_last_row_count }};
-    "
+    class="sg-footer-nav__inner spacing-style"
+    style="{% render 'spacing-style', settings: section.settings %}"
+    {{ section.shopify_attributes }}
   >
-    {% content_for 'blocks' %}
+    {%- if footer_menu != blank and footer_menu.links != blank -%}
+      <nav class="sg-footer-nav" aria-label="{{ section.settings.footer_menu_aria_label | escape }}">
+        <ul role="list">
+          {%- for link in footer_menu.links -%}
+            <li>
+              <a href="{{ link.url | escape }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
   </div>
 </div>
 
 {% stylesheet %}
-  .footer-content {
-    contain: content;
-    content-visibility: auto;
+  .sg-footer-nav__inner {
+    width: min(calc(100% - 48px), 1440px);
+    margin-inline: auto;
+  }
+
+  .sg-footer-nav ul {
     display: grid;
-    grid-template-columns: 1fr;
-    gap: var(--footer-gap);
-    align-items: start;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
   }
 
-  .footer-content .menu__heading__default {
-    font-weight: var(--font-heading--weight);
+  .sg-footer-nav li {
+    display: flex;
+    min-width: 0;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
   }
 
-  @media screen and (min-width: 750px) and (max-width: 989px) {
-    .footer-content {
-      grid-template-columns: repeat(min(var(--grid-columns), 3), 1fr);
-      grid-auto-flow: row;
-    }
-
-    .footer-content--isolated-grid-item-tablet > :last-child {
-      grid-column: 1 / -1;
-    }
+  .sg-footer-nav li + li {
+    border-inline-start: 1px solid rgba(139, 116, 94, .55);
   }
 
-  @media screen and (min-width: 990px) {
-    .footer-content {
-      grid-template-columns: repeat(var(--grid-columns), 1fr);
-    }
-
-    /* Single item centered */
-    .footer-content[style*='--grid-columns: 1'] {
-      justify-items: center;
-    }
-
-    .footer-content--isolated-grid-item-desktop > :last-child {
-      grid-column: 1 / -1;
-    }
+  .sg-footer-nav a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 12px;
+    color: #171315;
+    font-family: var(--sg-body);
+    font-size: .95rem;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    transition: color .2s ease;
   }
 
-  .sg-native-footer .footer-content {
-    row-gap: 30px;
-  }
-
-  .sg-native-footer .menu__heading__default,
-  .sg-native-footer .menu__heading__accordion {
+  .sg-footer-nav a:hover,
+  .sg-footer-nav a:focus-visible {
     color: #432136;
-    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
-  .sg-native-footer .menu__item a,
-  .sg-native-footer .text-block a {
-    color: #3d3035;
-  }
+  @media screen and (max-width: 749px) {
+    .sg-footer-nav__inner {
+      width: min(calc(100% - 30px), 1440px);
+    }
 
-  .sg-native-footer .menu__item a:hover,
-  .sg-native-footer .text-block a:hover {
-    color: var(--sg-footer-accent, #8d7141);
-  }
+    .sg-footer-nav ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 
-  @media screen and (min-width: 990px) {
-    .sg-native-footer .footer-content[style*='--grid-columns: 5'] {
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+    .sg-footer-nav li:nth-child(odd) {
+      border-inline-start: 0;
+    }
+
+    .sg-footer-nav li:nth-child(n + 3) {
+      border-block-start: 1px solid rgba(139, 116, 94, .3);
+    }
+
+    .sg-footer-nav li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    .sg-footer-nav a {
+      min-height: 42px;
+      padding-inline: 8px;
+      font-size: .9rem;
     }
   }
 {% endstylesheet %}
 
 {% schema %}
 {
-  "name": "t:names.footer",
-  "class": "section-wrapper",
-  "blocks": [
-    {
-      "type": "_divider"
-    },
-    {
-      "type": "@app"
-    },
-    {
-      "type": "button"
-    },
-    {
-      "type": "follow-on-shop"
-    },
-    {
-      "type": "group"
-    },
-    {
-      "type": "icon"
-    },
-    {
-      "type": "image"
-    },
-    {
-      "type": "menu"
-    },
-    {
-      "type": "payment-icons"
-    },
-    {
-      "type": "text"
-    },
-    {
-      "type": "logo"
-    },
-    {
-      "type": "jumbo-text"
-    },
-    {
-      "type": "social-links"
-    },
-    {
-      "type": "email-signup"
-    }
-  ],
+  "name": "SG · Footer navigation",
+  "tag": "div",
+  "class": "section-wrapper sg-footer-nav-section",
   "enabled_on": {
     "groups": ["footer"]
   },
   "settings": [
     {
+      "type": "link_list",
+      "id": "footer_menu",
+      "label": "Footer links menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "footer_menu_aria_label",
+      "label": "Accessibility label",
+      "default": "Footer navigation"
+    },
+    {
       "type": "select",
       "id": "section_width",
       "label": "t:settings.width",
       "options": [
-        {
-          "value": "page-width",
-          "label": "t:options.page"
-        },
-        {
-          "value": "full-width",
-          "label": "t:options.full"
-        }
+        { "value": "page-width", "label": "t:options.page" },
+        { "value": "full-width", "label": "t:options.full" }
       ],
-      "default": "page-width"
-    },
-    {
-      "type": "range",
-      "id": "gap",
-      "label": "t:settings.gap",
-      "min": 0,
-      "max": 100,
-      "step": 1,
-      "unit": "px",
-      "default": 0
+      "default": "full-width"
     },
     {
       "type": "color",
       "id": "background_color",
       "label": "t:settings.background_color",
-      "default": "{{ settings.color_palette.foreground }}"
-    },
-    {
-      "type": "color",
-      "id": "accent_color",
-      "label": "Footer accent color",
-      "default": "#E3C27A"
+      "default": "#FDF9F6"
     },
     {
       "type": "header",
@@ -219,73 +150,24 @@
       "id": "padding-block-start",
       "label": "t:settings.top",
       "min": 0,
-      "max": 100,
+      "max": 60,
       "step": 1,
       "unit": "px",
-      "default": 20
+      "default": 10
     },
     {
       "type": "range",
       "id": "padding-block-end",
       "label": "t:settings.bottom",
       "min": 0,
-      "max": 100,
+      "max": 60,
       "step": 1,
       "unit": "px",
-      "default": 20
+      "default": 8
     }
   ],
   "presets": [
-    {
-      "name": "t:names.footer",
-      "category": "t:categories.footer",
-      "settings": {
-        "gap": 20,
-        "padding-block-start": 36,
-        "padding-block-end": 36
-      },
-      "blocks": {
-        "newsletter-group": {
-          "type": "group",
-          "settings": {
-            "content_direction": "column",
-            "vertical_on_mobile": true,
-            "horizontal_alignment": "flex-start",
-            "vertical_alignment": "center",
-            "gap": 6,
-            "width": "fill"
-          },
-          "blocks": {
-            "newsletter-heading": {
-              "type": "text",
-              "settings": {
-                "text": "t:html_defaults.join_our_email_list",
-                "width": "100%",
-                "alignment": "left",
-                "type_preset": "h3"
-              }
-            },
-            "newsletter-text": {
-              "type": "text",
-              "settings": {
-                "text": "t:html_defaults.get_exclusive_deals_and_early_access_to_new_products",
-                "width": "100%",
-                "alignment": "left",
-                "type_preset": "rte"
-              }
-            }
-          },
-          "block_order": ["newsletter-heading", "newsletter-text"]
-        },
-        "newsletter-form": {
-          "type": "email-signup",
-          "settings": {
-            "width": "fill"
-          }
-        }
-      },
-      "block_order": ["newsletter-group", "newsletter-form"]
-    }
+    { "name": "SG · Footer navigation" }
   ]
 }
 {% endschema %}

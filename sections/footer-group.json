@@ -13,98 +13,16 @@
   "sections": {
     "footer_m9NzUG": {
       "type": "footer",
-      "blocks": {
-        "footer_menu_explore": {
-          "type": "menu",
-          "settings": {
-            "menu": "main-menu",
-            "heading": "Explore",
-            "parent_link_title": "",
-            "menu_spacing": 10,
-            "show_as_accordion": true,
-            "accordion_icon": "caret",
-            "accordion_dividers": false,
-            "heading_preset": "h5",
-            "link_preset": "paragraph"
-          },
-          "blocks": {}
-        },
-        "footer_menu_collections": {
-          "type": "menu",
-          "settings": {
-            "menu": "footer-collections",
-            "heading": "Gift Collections",
-            "parent_link_title": "",
-            "menu_spacing": 10,
-            "show_as_accordion": true,
-            "accordion_icon": "caret",
-            "accordion_dividers": false,
-            "heading_preset": "h5",
-            "link_preset": "paragraph"
-          },
-          "blocks": {}
-        },
-        "footer_menu_occasions": {
-          "type": "menu",
-          "settings": {
-            "menu": "",
-            "heading": "Wedding Occasions",
-            "parent_link_title": "",
-            "menu_spacing": 10,
-            "show_as_accordion": true,
-            "accordion_icon": "caret",
-            "accordion_dividers": false,
-            "heading_preset": "h5",
-            "link_preset": "paragraph"
-          },
-          "blocks": {}
-        },
-        "footer_menu_services": {
-          "type": "menu",
-          "settings": {
-            "menu": "",
-            "heading": "Services",
-            "parent_link_title": "",
-            "menu_spacing": 10,
-            "show_as_accordion": true,
-            "accordion_icon": "caret",
-            "accordion_dividers": false,
-            "heading_preset": "h5",
-            "link_preset": "paragraph"
-          },
-          "blocks": {}
-        },
-        "footer_menu_support": {
-          "type": "menu",
-          "settings": {
-            "menu": "",
-            "heading": "Helpful Information",
-            "parent_link_title": "",
-            "menu_spacing": 10,
-            "show_as_accordion": true,
-            "accordion_icon": "caret",
-            "accordion_dividers": false,
-            "heading_preset": "h5",
-            "link_preset": "paragraph"
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "footer_menu_explore",
-        "footer_menu_collections",
-        "footer_menu_occasions",
-        "footer_menu_services",
-        "footer_menu_support"
-      ],
-      "name": "t:names.footer",
+      "blocks": {},
+      "block_order": [],
+      "name": "SG · Footer navigation",
       "settings": {
+        "footer_menu": "main-menu",
+        "footer_menu_aria_label": "Footer navigation",
         "section_width": "full-width",
-        "gap": 26,
         "background_color": "#FDF9F6",
-        "padding-block-start": 42,
-        "padding-block-end": 34,
-        "accent_color": "#A38A50"
+        "padding-block-start": 10,
+        "padding-block-end": 8
       }
     },
     "footer_utilities_jLGE8U": {
@@ -119,10 +37,10 @@
         "divider_color": "#E8DAD3",
         "background_color": "#FDF9F6",
         "show_copyright": true,
-        "utility_text": "<p>We curate, personalize, package and deliver your wedding gifts — on time, at your venue, anywhere in the world.</p>",
+        "utility_text": "",
         "utility_menu": "",
-        "utility_menu_aria_label": "Footer utility links",
-        "padding-block-start": 16,
+        "utility_menu_aria_label": "Footer legal links",
+        "padding-block-start": 12,
         "padding-block-end": 18
       }
     }
