@@ -2,7 +2,14 @@
   "sections": {
     "main": {
       "type": "sg-contact-page",
-      "settings": {}
+      "settings": {
+        "eyebrow": "We're here to help",
+        "intro": "<p>Have a question about wedding gifts? Tell us what you're planning and our team will help make every detail feel personal.</p>",
+        "details_heading": "Talk to our gifting team",
+        "details_text": "<p>From choosing thoughtful gifts to coordinating delivery, we're here to guide you through the details. Share a few notes and a ShaadiGifts concierge will be in touch.</p>",
+        "form_heading": "Send us a message",
+        "form_description": "A few details about your celebration will help us get started."
+      }
     }
   },
   "order": ["main"]

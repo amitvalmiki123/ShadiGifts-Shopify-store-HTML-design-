@@ -1,6 +1,6 @@
 {%- liquid
   assign sg_how_heading = section.settings.heading | default: page.title
-  assign sg_how_image_alt = section.settings.hero_image_alt | default: section.settings.hero_image.alt | default: sg_how_heading
+  assign sg_how_image_alt = section.settings.hero_image_alt | default: section.settings.hero_image.alt | default: 'A ShaadiGifts consultant helping a family choose wedding gifts'
   assign sg_how_cta_link = section.settings.cta_link | default: pages.planner.url
   assign sg_promise_image_alt = section.settings.promise_image_alt | default: 'A ShaadiGifts consultant helping a family choose wedding gifts'
   assign sg_step_count = 0
@@ -18,7 +18,14 @@
 -%}
 <section class="sg-how-page" id="sg-how-page-{{ section.id }}" {{ section.shopify_attributes }}>
   <header class="sg-how-page__hero">
-    <div class="sg-shell-width sg-how-page__hero-inner{% if section.settings.hero_image == blank %} sg-how-page__hero-inner--no-image{% endif %}">
+    <div class="sg-how-page__hero-media">
+      {%- if section.settings.hero_image != blank -%}
+        {{ section.settings.hero_image | image_url: width: 1500 | image_tag: class: 'sg-how-page__hero-image', widths: '480, 720, 960, 1200, 1500', sizes: '(min-width: 900px) 44vw, 100vw', loading: 'eager', alt: sg_how_image_alt }}
+      {%- else -%}
+        <img class="sg-how-page__hero-image" src="{{ 'sg-home-consultation.jpg' | asset_url }}" alt="{{ sg_how_image_alt | escape }}" width="1536" height="512" loading="eager">
+      {%- endif -%}
+    </div>
+    <div class="sg-shell-width sg-how-page__hero-inner">
       <div class="sg-how-page__hero-copy">
         <nav class="sg-how-page__crumbs" aria-label="{{ section.settings.breadcrumb_label | escape }}">
           <a href="{{ routes.root_url }}">{{ section.settings.home_label | escape }}</a>
@@ -33,11 +40,6 @@
           <div class="sg-how-page__intro rte">{{ page.content }}</div>
         {%- endif -%}
       </div>
-      {%- if section.settings.hero_image != blank -%}
-        <div class="sg-how-page__hero-media">
-          {{ section.settings.hero_image | image_url: width: 1500 | image_tag: class: 'sg-how-page__hero-image', widths: '480, 720, 960, 1200, 1500', sizes: '(min-width: 900px) 46vw, 100vw', loading: 'eager', alt: sg_how_image_alt }}
-        </div>
-      {%- endif -%}
     </div>
   </header>
 

@@ -6598,3 +6598,267 @@ body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section
     display: none !important;
   }
 }
+
+/* Keep the native drawer anchored to the physical viewport edge in every locale.
+   Horizon's logical inline-start transform can place this English storefront's
+   drawer off-canvas when the page direction is RTL. */
+#header-component header-drawer .menu-drawer-container > .menu-drawer {
+  box-sizing: border-box;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: auto;
+  width: min(500px, 95vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  border-left: 0;
+  border-right: var(--style-border-drawer);
+  transform: translateX(calc(-100% - 1px));
+}
+
+#header-component header-drawer .menu-drawer-container.menu-open > .menu-drawer {
+  transform: translateX(0);
+}
+
+#header-component .menu-drawer__backdrop {
+  left: 0;
+  right: auto;
+}
+
+/* Secondary pages share the same editorial hero treatment, palette and type
+   scale as the approved About page reference. */
+#MainContent :is(.sg-about-page, .sg-collections-page, .sg-contact-page, .sg-how-page) {
+  min-width: 0;
+  background-color: #fdf9f6;
+  color: #21191d;
+  font-family: var(--sg-body);
+}
+
+#MainContent :is(.sg-about-page__hero, .sg-collections-page__hero, .sg-contact-page__hero, .sg-how-page__hero) {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex-direction: column;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(128, 103, 66, .25);
+  background:
+    radial-gradient(ellipse at 76% 22%, rgba(251, 233, 212, .42) 0, transparent 42%),
+    linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%);
+}
+
+#MainContent :is(.sg-about-page__hero-copy, .sg-collections-page__hero-copy, .sg-contact-page__hero-inner, .sg-how-page__hero-inner) {
+  position: relative;
+  z-index: 1;
+  order: 1;
+  width: min(calc(100% - 36px), var(--sg-content-width));
+  margin-inline: auto;
+  padding-block: 28px 34px;
+}
+
+#MainContent .sg-how-page__hero-inner {
+  display: block;
+  grid-template-columns: none;
+  align-items: initial;
+  gap: 0;
+}
+
+#MainContent :is(.sg-about-page__hero-image, .sg-collections-page__hero-image, .sg-contact-page__hero-image) {
+  position: relative;
+  top: auto;
+  right: auto;
+  order: 2;
+  display: block;
+  width: 100%;
+  height: 184px;
+  max-height: none;
+  margin: 0;
+  object-fit: cover;
+  object-position: center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
+}
+
+#MainContent .sg-how-page__hero-media {
+  position: relative;
+  top: auto;
+  right: auto;
+  order: 2;
+  display: block;
+  width: 100%;
+  height: 184px;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  background: #f2e6de;
+  box-shadow: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 40%);
+}
+
+#MainContent .sg-how-page__hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  aspect-ratio: auto;
+  object-fit: cover;
+  object-position: center;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+#MainContent :is(.sg-about-page__crumbs, .sg-collections-page__crumbs, .sg-contact-page__crumbs, .sg-how-page__crumbs) {
+  margin-bottom: 18px;
+  color: #5d4c50;
+  font-size: .9rem;
+}
+
+#MainContent :is(.sg-about-page__hero h1, .sg-collections-page__hero h1, .sg-contact-page__hero h1, .sg-how-page__hero h1) {
+  max-width: 620px;
+  margin: 0 0 .25em;
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+  font-size: clamp(2rem, 4.6vw, 3.55rem);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.08;
+}
+
+#MainContent :is(.sg-about-page__intro, .sg-collections-page__hero-copy > p:last-child, .sg-contact-page__intro, .sg-how-page__intro) {
+  max-width: 38em;
+  margin: 0;
+  color: #5d4c50;
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  line-height: 1.65;
+}
+
+#MainContent :is(.sg-about-page__intro p, .sg-contact-page__intro p, .sg-how-page__intro p) {
+  margin-block: 0;
+}
+
+#MainContent :is(.sg-about-page__hero .sg-eyebrow, .sg-collections-page__hero .sg-eyebrow, .sg-contact-page__hero .sg-eyebrow, .sg-how-page__hero .sg-eyebrow) {
+  margin-bottom: .85rem;
+  color: #6f5930;
+  font-size: .74rem;
+  font-weight: 700;
+  letter-spacing: .26em;
+}
+
+#MainContent .sg-about-page__collage-image {
+  border-radius: 10px;
+  box-shadow: 0 6px 18px rgba(67, 33, 54, .08);
+}
+
+#MainContent .sg-contact-page__content {
+  gap: clamp(20px, 3vw, 36px);
+}
+
+#MainContent .sg-contact-page__details,
+#MainContent .sg-contact-page__form-card {
+  border-color: rgba(128, 103, 66, .25);
+  border-radius: 18px;
+  background: #fffdfa;
+  box-shadow: 0 10px 30px rgba(67, 33, 54, .055);
+}
+
+#MainContent .sg-collections-page__toolbar {
+  border-color: rgba(128, 103, 66, .25);
+  border-radius: 16px;
+  background: #fffdfa;
+  box-shadow: 0 8px 24px rgba(67, 33, 54, .06);
+}
+
+#MainContent .sg-collections-page.is-collection-selected .sg-collections-page__hero {
+  min-height: 0;
+}
+
+#MainContent .sg-collections-page.is-collection-selected .sg-collections-page__hero-image,
+#MainContent .sg-collections-page.is-collection-selected .sg-collections-page__leaf {
+  display: none;
+}
+
+#MainContent .sg-collections-page.is-collection-selected .sg-collections-page__hero-copy {
+  padding-block: 26px 34px;
+}
+
+@media screen and (min-width: 800px) {
+  #MainContent :is(.sg-about-page__hero, .sg-collections-page__hero, .sg-contact-page__hero, .sg-how-page__hero) {
+    display: block;
+    min-height: 260px;
+  }
+
+  #MainContent :is(.sg-about-page__hero-copy, .sg-collections-page__hero-copy, .sg-contact-page__hero-inner, .sg-how-page__hero-inner) {
+    padding-block: 34px 52px;
+  }
+
+  #MainContent :is(.sg-about-page__hero-image, .sg-collections-page__hero-image, .sg-contact-page__hero-image, .sg-how-page__hero-media) {
+    position: absolute;
+    top: 0;
+    right: 0;
+    order: initial;
+    width: 44%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 38%);
+  }
+
+  #MainContent .sg-how-page__hero-media {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  #MainContent :is(.sg-about-page__hero h1, .sg-collections-page__hero h1, .sg-contact-page__hero h1, .sg-how-page__hero h1),
+  #MainContent :is(.sg-about-page__intro, .sg-collections-page__hero-copy > p:last-child, .sg-contact-page__intro, .sg-how-page__intro) {
+    max-width: min(620px, 54%);
+  }
+
+  #MainContent .sg-collections-page.is-collection-selected .sg-collections-page__hero {
+    min-height: 0;
+  }
+
+  #MainContent .sg-collections-page.is-collection-selected .sg-collections-page__hero-copy {
+    padding-block: 26px 34px;
+  }
+
+  #MainContent .sg-collections-page.is-collection-selected .sg-collections-page__hero h1,
+  #MainContent .sg-collections-page.is-collection-selected .sg-collections-page__hero-copy > p:last-child {
+    max-width: 900px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  #header-component header-drawer .menu-drawer-container > .menu-drawer {
+    width: min(500px, 100vw);
+    max-width: 100vw;
+  }
+
+  #MainContent .sg-contact-page__content,
+  #MainContent .sg-contact-page__content--form-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #MainContent .sg-contact-page__fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+#MainContent .sg-about-page :is(.sg-about-page__services, .sg-about-page__values, .sg-about-page__faq) {
+  background: linear-gradient(180deg, #fffdfa 0%, #f7eeea 100%);
+}
+
+#MainContent .sg-how-page__promises {
+  background: #fffdfa;
+}
+
+#MainContent .sg-how-page__faq {
+  background: linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%);
+}
