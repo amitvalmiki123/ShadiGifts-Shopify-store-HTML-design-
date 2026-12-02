@@ -1003,4 +1003,12 @@
     has: (id) => containsProduct(id),
     updateUI: updateWishlistUI,
   };
+
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    const menuToggle = event.target.closest('[data-sg-home-menu-toggle]');
+    if (!menuToggle) return;
+    const nativeMenuTrigger = document.querySelector('#header-component header-drawer .menu-drawer-container > summary');
+    if (nativeMenuTrigger) nativeMenuTrigger.click();
+  });
 })();

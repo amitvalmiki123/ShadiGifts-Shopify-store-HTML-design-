@@ -2,6 +2,8 @@
   assign price_link = block.settings.price_link | default: routes.collections_url
   assign wishlist_link = block.settings.wishlist_link | default: '/pages/wishlist'
   assign planner_link = block.settings.planner_link | default: '/pages/planner'
+  assign whatsapp_number = block.settings.whatsapp_number | default: '+919876543210'
+  assign whatsapp_digits = whatsapp_number | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
 %}
 
 <nav
@@ -30,6 +32,14 @@
       {% render 'sg-icon', name: 'arrow' %}
     </a>
   {% endif %}
+  {% if template.name == 'index' %}
+    <a class="sg-header-quick-links__link sg-header-quick-links__whatsapp" href="https://wa.me/{{ whatsapp_digits | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ShaadiGifts on WhatsApp">
+      <span class="sg-header-quick-links__icon">{% render 'sg-icon', name: 'whatsapp' %}</span>
+    </a>
+    <button class="sg-header-quick-links__link sg-header-quick-links__menu" type="button" data-sg-home-menu-toggle aria-label="Open menu" aria-haspopup="dialog">
+      <span class="sg-header-quick-links__icon">{% render 'sg-icon', name: 'menu' %}</span>
+    </button>
+  {% endif %}
 </nav>
 
 {% schema %}
@@ -42,6 +52,12 @@
       "id": "quick_links_label",
       "label": "Accessibility label",
       "default": "Quick links"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "WhatsApp number for homepage icon",
+      "default": "+919876543210"
     },
     {
       "type": "header",

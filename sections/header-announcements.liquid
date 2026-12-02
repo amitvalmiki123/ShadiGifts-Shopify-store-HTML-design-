@@ -27,7 +27,7 @@
 
 <div class="section-background color-custom-{{ section.id }}"></div>
 <aside
-  class="announcement-bar sg-native-announcement spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}"
+  class="announcement-bar sg-native-announcement spacing-style section section--{{ section.settings.section_width }} color-custom-{{ section.id }}{% if request.page_type == 'index' %} sg-home-ref__hide-announcement{% endif %}"
   style="{% render 'spacing-padding', settings: section.settings %}; --border-bottom-width: {{ section.settings.divider_width }}px; --sg-announcement-accent: {{ section.settings.accent_color | default: '#E3C27A' | escape }};{% if section.settings.divider_color != blank %} --color-border: {{ section.settings.divider_color }};{% endif %}"
   {{ section.shopify_attributes }}
 >

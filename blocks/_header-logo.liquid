@@ -9,7 +9,7 @@
   {% endif %}
   href="{{ routes.root_url }}"
   class="size-style spacing-style header-logo sg-native-header-logo sg-native-header-logo--custom-mark"
-  aria-label="ShaadiGifts — The Wedding Gifting Concierge home"
+  aria-label="ShaadiGifts — Wedding Gifting Made Easy home"
   style="
     {% render 'size-style', settings: block_settings %}
     {% render 'spacing-style', settings: block_settings %}
@@ -24,7 +24,9 @@
   </span>
   <span class="sg-native-header-logo__copy">
     <strong>ShaadiGifts</strong>
-    <small class="sg-native-header-logo__tagline">The Wedding Gifting Concierge</small>
+    <small class="sg-native-header-logo__tagline">
+      {%- if template.name == 'index' -%}Wedding Gifting Made Easy{%- else -%}The Wedding Gifting Concierge{%- endif -%}
+    </small>
   </span>
 </a>
 

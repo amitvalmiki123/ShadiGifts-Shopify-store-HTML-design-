@@ -187,6 +187,32 @@
       {% endfor %}
     {% endcapture %}
 
+    {%- if template.name == 'index' -%}
+      {%- assign sg_home_about_url = pages.about.url | default: '/pages/about' -%}
+      {% capture children %}
+        <li class="menu-list__list-item">
+          <a href="{{ routes.root_url }}" data-skip-node-update="true" class="menu-list__link" aria-current="page" ref="menuitem">
+            <span class="menu-list__link-title">Home</span>
+          </a>
+        </li>
+        <li class="menu-list__list-item">
+          <a href="{{ routes.collections_url }}" data-skip-node-update="true" class="menu-list__link" ref="menuitem">
+            <span class="menu-list__link-title">Gift Collections<span class="sg-home-ref__nav-caret" aria-hidden="true">{% render 'sg-icon', name: 'chevron' %}</span></span>
+          </a>
+        </li>
+        <li class="menu-list__list-item">
+          <a href="#sg-home-how" data-skip-node-update="true" class="menu-list__link" ref="menuitem">
+            <span class="menu-list__link-title">How It Works</span>
+          </a>
+        </li>
+        <li class="menu-list__list-item">
+          <a href="{{ sg_home_about_url | escape }}" data-skip-node-update="true" class="menu-list__link" ref="menuitem">
+            <span class="menu-list__link-title">About Us</span>
+          </a>
+        </li>
+      {% endcapture %}
+    {%- endif -%}
+
     <header-menu
       ref="headerMenu"
       class="header-menu"
