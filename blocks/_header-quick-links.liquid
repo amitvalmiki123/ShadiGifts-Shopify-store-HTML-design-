@@ -31,11 +31,9 @@
       {% render 'sg-icon', name: 'arrow' %}
     </a>
   {% endif %}
-  {% if template.name == 'index' %}
-    <a class="sg-header-quick-links__link sg-header-quick-links__whatsapp" href="https://wa.me/{{ whatsapp_digits | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ShaadiGifts on WhatsApp">
-      <span class="sg-header-quick-links__icon">{% render 'sg-icon', name: 'whatsapp' %}</span>
-    </a>
-  {% endif %}
+  <a class="sg-header-quick-links__link sg-header-quick-links__whatsapp" href="https://wa.me/{{ whatsapp_digits | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ShaadiGifts on WhatsApp">
+    <span class="sg-header-quick-links__icon">{% render 'sg-icon', name: 'whatsapp' %}</span>
+  </a>
 </nav>
 
 {% schema %}

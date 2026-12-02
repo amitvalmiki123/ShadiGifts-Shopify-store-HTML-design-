@@ -6862,3 +6862,229 @@ body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section
 #MainContent .sg-how-page__faq {
   background: linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%);
 }
+
+/* Use the homepage's clean, light header on the four custom informational
+   templates, while keeping the announcement strip hidden as it is on home. */
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .sg-native-announcement {
+  display: none !important;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .sg-native-header,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .header-section,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .header__row,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .header__columns {
+  border-bottom-color: transparent;
+  background: #fdf9f6;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .sg-native-header {
+  border-bottom: 0;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .header__row--top .header__columns {
+  min-height: 74px;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__copy strong {
+  color: #351d2a;
+  font-size: clamp(1.35rem, 1.9vw, 1.72rem);
+  letter-spacing: -.045em;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__tagline {
+  color: #34242a;
+  font-size: .67rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .menu-list__link {
+  min-height: 42px;
+  padding: 0 17px;
+  border-radius: 999px;
+  color: #211a1d;
+  font-size: .98rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .menu-list__link[aria-current='page'],
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .menu-list__link--active {
+  background: #f0e4dc;
+  color: #351d2a;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__price,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__wishlist,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__planner {
+  display: none !important;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links {
+  gap: 10px;
+  margin-inline-start: 12px;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp {
+  display: inline-flex;
+  width: 44px;
+  min-width: 44px;
+  height: 46px;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: #28936e;
+  cursor: pointer;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
+  width: 38px;
+  height: 38px;
+}
+
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp:hover {
+  opacity: .76;
+}
+
+@media screen and (max-width: 749px) {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .header__row--top .header__columns {
+    min-height: 64px;
+  }
+
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__mark {
+    width: 38px;
+    height: 29px;
+  }
+
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__copy strong {
+    font-size: 1.18rem;
+  }
+
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__tagline {
+    font-size: .5rem;
+  }
+
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp {
+    width: 37px;
+    min-width: 37px;
+    height: 38px;
+    min-height: 38px;
+  }
+
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links {
+    gap: 0;
+    margin-inline-start: 3px;
+  }
+}
+
+/* Lock the drawer panel to the preview's physical left edge and size it to the
+   preview viewport. Important declarations beat Horizon's RTL slide override. */
+#header-component header-drawer .menu-drawer-container > .menu-drawer {
+  position: fixed !important;
+  inset: 0 auto auto 0 !important;
+  box-sizing: border-box !important;
+  width: min(430px, 92vw) !important;
+  max-width: 100vw !important;
+  height: 100dvh !important;
+  max-height: 100dvh !important;
+  margin: 0 !important;
+  border-left: 0 !important;
+  border-right: 1px solid rgba(128, 103, 66, .25) !important;
+  transform: translate3d(-101%, 0, 0) !important;
+}
+
+#header-component header-drawer .menu-drawer-container.menu-open > .menu-drawer {
+  inset: 0 auto auto 0 !important;
+  transform: translate3d(0, 0, 0) !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+#header-component:has(#Details-menu-drawer-container[open]) {
+  contain: style !important;
+}
+
+#header-component .menu-drawer__backdrop {
+  inset: 0 auto auto 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+}
+
+/* Bring the content sections into the same soft-card rhythm as the homepage. */
+#MainContent .sg-about-page__story-grid,
+#MainContent .sg-about-page__audience-grid {
+  padding: clamp(20px, 3.5vw, 44px);
+  border: 1px solid rgba(128, 103, 66, .22);
+  border-radius: 24px;
+  background: #fffdfa;
+  box-shadow: 0 12px 32px rgba(67, 33, 54, .055);
+}
+
+#MainContent .sg-about-page__story-copy h2,
+#MainContent .sg-about-page__audience-copy h2,
+#MainContent .sg-contact-page__details h2,
+#MainContent .sg-contact-page__form-card h2,
+#MainContent .sg-how-page__step-copy h3 {
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+}
+
+#MainContent :is(.sg-about-page__service, .sg-about-page__step, .sg-about-page__value, .sg-about-page__faq-item, .sg-how-page__step, .sg-how-page__faq-item, .sg-contact-page__details, .sg-contact-page__form-card, .sg-collection-card, .sg-product-card) {
+  border-color: rgba(128, 103, 66, .24);
+  border-radius: 18px;
+  background-color: #fffdfa;
+  box-shadow: 0 8px 24px rgba(67, 33, 54, .055);
+}
+
+#MainContent .sg-about-page__service:hover,
+#MainContent .sg-collection-card:hover,
+#MainContent .sg-product-card:hover {
+  box-shadow: 0 14px 32px rgba(67, 33, 54, .11);
+  transform: translateY(-3px);
+}
+
+#MainContent .sg-about-page__story-copy .rte,
+#MainContent .sg-about-page__audience-copy > p:not(.sg-eyebrow),
+#MainContent .sg-how-page__intro,
+#MainContent .sg-contact-page__intro,
+#MainContent .sg-contact-page__details .rte {
+  color: #5d4c50;
+  line-height: 1.7;
+}
+
+#MainContent .sg-collections-page__toolbar {
+  padding: 18px 20px;
+}
+
+@media screen and (max-width: 899px) {
+  #MainContent .sg-about-page__story-grid,
+  #MainContent .sg-about-page__audience-grid {
+    padding: 22px;
+    border-radius: 20px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  #MainContent .sg-about-page__story-grid,
+  #MainContent .sg-about-page__audience-grid {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  #MainContent .sg-collections-page__toolbar {
+    padding: 14px;
+  }
+}
