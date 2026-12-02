@@ -76,9 +76,6 @@
           "static": true,
           "settings": {
             "quick_links_label": "Quick links",
-            "show_price_link": true,
-            "price_label": "₹100 – ₹999",
-            "price_link": "/collections/all?filter.v.price.gte=100&filter.v.price.lte=999",
             "show_wishlist_link": true,
             "wishlist_label": "Wishlist",
             "wishlist_link": "/pages/wishlist",

@@ -747,16 +747,7 @@
     const filteredDescription = root.getAttribute('data-filtered-description') || baseDescription;
 
     function priceValueFromQuery(value) {
-      if (!value) return '';
-      const map = {
-        '100-999': '10000-99999',
-        '1000-1999': '100000-199999',
-        '2000-2999': '200000-299999',
-        '3000-99999': '300000-',
-        '1000-2000': '100000-199999',
-        '2000-3000': '200000-299999',
-      };
-      return map[value] || value;
+      return value ? String(value) : '';
     }
 
     function restoreFiltersFromUrl() {
@@ -1004,11 +995,4 @@
     updateUI: updateWishlistUI,
   };
 
-  document.addEventListener('click', (event) => {
-    if (!(event.target instanceof Element)) return;
-    const menuToggle = event.target.closest('[data-sg-home-menu-toggle]');
-    if (!menuToggle) return;
-    const nativeMenuTrigger = document.querySelector('#header-component header-drawer .menu-drawer-container > summary');
-    if (nativeMenuTrigger) nativeMenuTrigger.click();
-  });
 })();

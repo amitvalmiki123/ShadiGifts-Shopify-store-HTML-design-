@@ -96,14 +96,9 @@
     {% capture children %}
       {% for link in menu.links %}
         {% liquid
-          assign sg_menu_link_title = link.title | strip | downcase
           assign sg_menu_has_submenu = false
-          assign sg_use_fallback_mega_menu = false
           if link.links != blank
             assign sg_menu_has_submenu = true
-          elsif sg_menu_link_title == 'collections'
-            assign sg_menu_has_submenu = true
-            assign sg_use_fallback_mega_menu = true
           endif
         %}
         <li
@@ -163,21 +158,17 @@
                     class="mega-menu__grid"
                     data-menu-grid-id="{{ list_id }}"
                   >
-                    {% if sg_use_fallback_mega_menu %}
-                      {% render 'sg-collections-mega-menu' %}
-                    {% else %}
-                      {% render 'mega-menu-list',
-                        parent_link: link,
-                        id: list_id,
-                        section: section,
-                        grid_columns_count: 6,
-                        grid_columns_count_tablet: 4,
-                        grid_columns_count_collection_images: 8,
-                        menu_content_type: menu_content_type,
-                        content_aspect_ratio: ratio,
-                        image_border_radius: image_border_radius
-                      %}
-                    {% endif %}
+                    {% render 'mega-menu-list',
+                      parent_link: link,
+                      id: list_id,
+                      section: section,
+                      grid_columns_count: 6,
+                      grid_columns_count_tablet: 4,
+                      grid_columns_count_collection_images: 8,
+                      menu_content_type: menu_content_type,
+                      content_aspect_ratio: ratio,
+                      image_border_radius: image_border_radius
+                    %}
                   </div>
                 </div>
               </div>
@@ -186,32 +177,6 @@
         </li>
       {% endfor %}
     {% endcapture %}
-
-    {%- if template.name == 'index' -%}
-      {%- assign sg_home_about_url = pages.about.url | default: '/pages/about' -%}
-      {% capture children %}
-        <li class="menu-list__list-item">
-          <a href="{{ routes.root_url }}" data-skip-node-update="true" class="menu-list__link" aria-current="page" ref="menuitem">
-            <span class="menu-list__link-title">Home</span>
-          </a>
-        </li>
-        <li class="menu-list__list-item">
-          <a href="{{ routes.collections_url }}" data-skip-node-update="true" class="menu-list__link" ref="menuitem">
-            <span class="menu-list__link-title">Gift Collections<span class="sg-home-ref__nav-caret" aria-hidden="true">{% render 'sg-icon', name: 'chevron' %}</span></span>
-          </a>
-        </li>
-        <li class="menu-list__list-item">
-          <a href="#sg-home-how" data-skip-node-update="true" class="menu-list__link" ref="menuitem">
-            <span class="menu-list__link-title">How It Works</span>
-          </a>
-        </li>
-        <li class="menu-list__list-item">
-          <a href="{{ sg_home_about_url | escape }}" data-skip-node-update="true" class="menu-list__link" ref="menuitem">
-            <span class="menu-list__link-title">About Us</span>
-          </a>
-        </li>
-      {% endcapture %}
-    {%- endif -%}
 
     <header-menu
       ref="headerMenu"

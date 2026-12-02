@@ -5302,7 +5302,7 @@ body.template-index #header-component .sg-header-quick-links__menu:hover {
 }
 
 .sg-home-ref__promo-links a:first-child,
-.sg-home-ref__budget-links a:nth-child(odd) {
+.sg-home-ref__budget-links a:first-child {
   padding-left: 0;
 }
 
@@ -5319,8 +5319,7 @@ body.template-index #header-component .sg-header-quick-links__menu:hover {
   row-gap: 1px;
 }
 
-.sg-home-ref__budget-links a:nth-child(2)::before,
-.sg-home-ref__budget-links a:nth-child(4)::before {
+.sg-home-ref__budget-links a + a::before {
   width: 1px;
   height: 16px;
   margin-right: 9px;
@@ -5640,7 +5639,7 @@ body.template-index #header-component .sg-header-quick-links__menu:hover {
   }
 
   .sg-home-ref__promo-links a:first-child,
-  .sg-home-ref__budget-links a:nth-child(odd) {
+  .sg-home-ref__budget-links a:first-child {
     padding-left: 0;
   }
 
@@ -5862,7 +5861,7 @@ body.template-index #header-component .sg-header-quick-links__menu:hover {
   }
 
   .sg-home-ref__promo-links a:first-child,
-  .sg-home-ref__budget-links a:nth-child(odd) {
+  .sg-home-ref__budget-links a:first-child {
     padding-left: 0;
   }
 
@@ -6012,5 +6011,590 @@ body.template-index #header-component .sg-header-quick-links__menu:hover {
   .sg-home-ref *::after {
     scroll-behavior: auto;
     transition-duration: .01ms !important;
+  }
+}
+
+/* Brand system for the homepage-aligned informational pages. */
+.sg-about-page,
+.sg-collections-page,
+.sg-contact-page,
+.sg-how-page {
+  --sg-cream: #fdf9f6 !important;
+  --sg-paper: #fffdfa !important;
+  --sg-blush: #f7eeea !important;
+  --sg-ink: #21191d !important;
+  --sg-muted: #5d4c50 !important;
+  --sg-maroon: #432136 !important;
+  --sg-maroon-deep: #351d2a !important;
+  --sg-gold: #a38a50 !important;
+  --sg-gold-light: #c4aa70 !important;
+  --sg-line: rgba(128, 103, 66, .25) !important;
+  background-color: var(--sg-cream);
+  color: var(--sg-ink);
+  font-family: var(--sg-body);
+}
+
+.sg-about-page :is(h1, h2, h3),
+.sg-collections-page :is(h1, h2, h3),
+.sg-contact-page :is(h1, h2, h3),
+.sg-how-page :is(h1, h2, h3) {
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+}
+
+.sg-about-page__hero {
+  background: linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%) !important;
+  border-color: rgba(128, 103, 66, .25) !important;
+}
+
+.sg-about-page :is(.sg-about-page__services, .sg-about-page__process, .sg-about-page__values, .sg-about-page__audience, .sg-about-page__faq) {
+  background-color: #fdf9f6;
+}
+
+.sg-about-page :is(.sg-about-page__service, .sg-about-page__step, .sg-about-page__value, .sg-about-page__faq-item) {
+  border-color: rgba(128, 103, 66, .25);
+}
+
+.sg-collections-page {
+  background: #fdf9f6 !important;
+}
+
+.sg-collections-page__hero {
+  background-color: #f7eeea;
+}
+
+.sg-collections-page__toolbar,
+.sg-collections-page__filter select,
+.sg-collections-page__results select {
+  border-color: rgba(128, 103, 66, .25);
+  background-color: #fffdfa;
+}
+
+/* Dedicated How It Works page */
+.sg-how-page__hero {
+  overflow: hidden;
+  border-bottom: 1px solid rgba(128, 103, 66, .22);
+  background: linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%);
+}
+
+.sg-how-page__hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, .9fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding-block: clamp(42px, 6vw, 82px);
+}
+
+.sg-how-page__hero-inner--no-image {
+  grid-template-columns: minmax(0, 900px);
+}
+
+.sg-how-page__hero-copy {
+  min-width: 0;
+}
+
+.sg-how-page__crumbs,
+.sg-contact-page__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #5d4c50;
+  font-size: .9rem;
+}
+
+.sg-how-page__crumbs a,
+.sg-contact-page__crumbs a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sg-how-page__crumbs a:hover,
+.sg-contact-page__crumbs a:hover,
+.sg-how-page__crumbs [aria-current='page'],
+.sg-contact-page__crumbs [aria-current='page'] {
+  color: #432136;
+}
+
+.sg-how-page__hero-copy h1,
+.sg-contact-page__hero-inner h1 {
+  margin: 0 0 17px;
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+  font-size: clamp(2.3rem, 5vw, 4.45rem);
+  font-weight: 600;
+  letter-spacing: -.045em;
+  line-height: 1.04;
+}
+
+.sg-how-page__intro,
+.sg-contact-page__intro {
+  max-width: 62ch;
+  color: #3b3032;
+  font-size: clamp(1rem, 1.2vw, 1.14rem);
+  line-height: 1.75;
+}
+
+.sg-how-page__intro > :first-child,
+.sg-contact-page__intro > :first-child {
+  margin-top: 0;
+}
+
+.sg-how-page__intro > :last-child,
+.sg-contact-page__intro > :last-child {
+  margin-bottom: 0;
+}
+
+.sg-how-page__hero-media {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(128, 103, 66, .2);
+  border-radius: 30px;
+  background: #f2e6de;
+  box-shadow: 0 18px 50px rgba(67, 33, 54, .1);
+}
+
+.sg-how-page__hero-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 470px;
+  aspect-ratio: 1.16 / 1;
+  object-fit: cover;
+}
+
+.sg-how-page__steps {
+  padding-block: clamp(42px, 6vw, 76px);
+}
+
+.sg-how-page__step-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sg-how-page__step {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  min-height: 240px;
+  padding: clamp(20px, 2.4vw, 30px);
+  border: 1px solid rgba(128, 103, 66, .22);
+  border-radius: 22px;
+  background: #fffdfa;
+  box-shadow: 0 8px 24px rgba(67, 33, 54, .045);
+}
+
+.sg-how-page__step-number {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #a38a50;
+  border-radius: 50%;
+  background: #f7eeea;
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+}
+
+.sg-how-page__step-copy h3 {
+  margin: 0 0 8px;
+  font-size: clamp(1.1rem, 1.5vw, 1.38rem);
+  line-height: 1.2;
+}
+
+.sg-how-page__step-copy p {
+  margin: 0;
+  color: #5d4c50;
+  font-size: .96rem;
+  line-height: 1.6;
+}
+
+.sg-how-page__faq {
+  padding-block: clamp(40px, 6vw, 74px);
+  background: #f7eeea;
+}
+
+.sg-how-page__faq-inner {
+  max-width: 980px;
+}
+
+.sg-how-page__faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.sg-how-page__faq-item {
+  overflow: hidden;
+  border: 1px solid rgba(128, 103, 66, .22);
+  border-radius: 14px;
+  background: #fffdfa;
+}
+
+.sg-how-page__faq-item summary {
+  position: relative;
+  padding: 18px 52px 18px 20px;
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sg-how-page__faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.sg-how-page__faq-item summary::after {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  color: #a38a50;
+  content: '+';
+  font-family: var(--sg-body);
+  font-size: 1.55rem;
+  font-weight: 400;
+  line-height: 1;
+  transform: translateY(-50%);
+}
+
+.sg-how-page__faq-item[open] summary::after {
+  content: '−';
+}
+
+.sg-how-page__faq-item .rte {
+  padding: 0 20px 18px;
+  color: #5d4c50;
+  line-height: 1.65;
+}
+
+.sg-how-page__closing {
+  padding-block: clamp(36px, 5vw, 64px);
+}
+
+.sg-how-page__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: clamp(26px, 4vw, 48px);
+  border: 1px solid rgba(128, 103, 66, .2);
+  border-radius: 28px;
+  background: linear-gradient(110deg, #f7eeea, #fffdfa);
+}
+
+.sg-how-page__cta-copy h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.55rem, 3vw, 2.45rem);
+  line-height: 1.12;
+}
+
+.sg-how-page__cta-copy > p:last-child {
+  max-width: 58ch;
+  margin: 0;
+  color: #5d4c50;
+  line-height: 1.6;
+}
+
+/* Editable Shopify contact form, styled to match the homepage palette. */
+.sg-contact-page {
+  min-height: 60vh;
+}
+
+.sg-contact-page__hero {
+  border-bottom: 1px solid rgba(128, 103, 66, .22);
+  background: linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%);
+}
+
+.sg-contact-page__hero-inner {
+  padding-block: clamp(36px, 5vw, 66px) clamp(30px, 4vw, 48px);
+}
+
+.sg-contact-page__hero-inner h1 {
+  margin-bottom: 14px;
+}
+
+.sg-contact-page__content {
+  display: grid;
+  grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(18px, 3vw, 34px);
+  padding-block: clamp(32px, 5vw, 62px) clamp(48px, 7vw, 88px);
+}
+
+.sg-contact-page__content--form-only {
+  grid-template-columns: minmax(0, 800px);
+  justify-content: center;
+}
+
+.sg-contact-page__details,
+.sg-contact-page__form-card {
+  padding: clamp(22px, 3.4vw, 38px);
+  border: 1px solid rgba(128, 103, 66, .22);
+  border-radius: 24px;
+  background: #fffdfa;
+  box-shadow: 0 10px 30px rgba(67, 33, 54, .055);
+}
+
+.sg-contact-page__details h2,
+.sg-contact-page__form-card h2 {
+  margin: 0 0 12px;
+  color: #432136;
+  font-family: var(--sg-display), Georgia, serif;
+  font-size: clamp(1.45rem, 2.2vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.sg-contact-page__details .rte,
+.sg-contact-page__form-description {
+  color: #5d4c50;
+  line-height: 1.65;
+}
+
+.sg-contact-page__detail {
+  display: grid;
+  gap: 5px;
+  margin: 20px 0 0;
+}
+
+.sg-contact-page__detail > span {
+  color: #7c675f;
+  font-size: .82rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.sg-contact-page__detail a {
+  color: #432136;
+  font-weight: 600;
+  text-decoration-color: rgba(163, 138, 80, .55);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.sg-contact-page__form-description {
+  margin: -4px 0 22px;
+}
+
+.sg-contact-page__form {
+  display: grid;
+  gap: 20px;
+}
+
+.sg-contact-page__fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.sg-contact-page__field {
+  display: grid;
+  min-width: 0;
+  gap: 7px;
+}
+
+.sg-contact-page__field--message {
+  grid-column: 1 / -1;
+}
+
+.sg-contact-page__field label {
+  color: #432136;
+  font-size: .9rem;
+  font-weight: 650;
+}
+
+.sg-contact-page__field :is(input, textarea) {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 1px solid rgba(128, 103, 66, .32);
+  border-radius: 12px;
+  background: #fff;
+  color: #21191d;
+  font: inherit;
+  line-height: 1.5;
+}
+
+.sg-contact-page__field textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.sg-contact-page__field :is(input, textarea):focus-visible {
+  border-color: #a38a50;
+  outline: 2px solid rgba(163, 138, 80, .28);
+  outline-offset: 2px;
+}
+
+.sg-contact-page__form .sg-button {
+  justify-self: start;
+}
+
+.sg-contact-page__success,
+.sg-contact-page__errors {
+  padding: 14px 16px;
+  border: 1px solid rgba(128, 103, 66, .3);
+  border-radius: 12px;
+  line-height: 1.5;
+}
+
+.sg-contact-page__success {
+  background: #edf5ed;
+  color: #214b2b;
+}
+
+.sg-contact-page__errors {
+  background: #fff0ed;
+  color: #7a1230;
+}
+
+/* Keep the native theme drawer available at phone and compact-tablet widths.
+   The home-only custom button is intentionally not used; this trigger is the
+   same accessible details control that runs the theme's focus and scroll-lock logic. */
+@media (max-width: 989px) {
+  #header-component .header-menu {
+    display: none !important;
+  }
+
+  #header-component .header__drawer {
+    display: flex !important;
+    min-height: 48px;
+    align-items: center;
+  }
+
+  #header-component header-drawer .menu-drawer-container > .header__icon--menu {
+    display: inline-flex;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid rgba(128, 103, 66, .22);
+    border-radius: 14px;
+    background: #f7eeea;
+    color: #432136;
+    cursor: pointer;
+  }
+
+  #header-component header-drawer .header__icon--menu .header-drawer-icon,
+  #header-component header-drawer .header__icon--menu .header-drawer-icon svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  #header-component header-drawer .header__icon--menu:focus-visible,
+  #header-component header-drawer .menu-drawer__close-button:focus-visible {
+    outline: 2px solid #a38a50;
+    outline-offset: 3px;
+  }
+
+  #header-component .menu-drawer {
+    border-color: rgba(128, 103, 66, .22);
+    background: #fdf9f6;
+    color: #21191d;
+    box-shadow: 16px 0 48px rgba(44, 23, 36, .16);
+  }
+
+  #header-component .menu-drawer__navigation {
+    padding-top: 18px;
+  }
+
+  #header-component .menu-drawer__menu {
+    padding-inline: 18px;
+  }
+
+  #header-component .menu-drawer__menu-item {
+    border-radius: 12px;
+    color: #21191d;
+    font-family: var(--sg-body);
+    text-decoration: none;
+  }
+
+  #header-component .menu-drawer__menu-item--mainlist,
+  #header-component .menu-drawer__menu-item--parent {
+    color: #432136;
+    font-family: var(--sg-display), Georgia, serif;
+    font-weight: 600;
+  }
+
+  #header-component .menu-drawer__menu-item:hover,
+  #header-component .menu-drawer__menu-item:focus-visible,
+  #header-component .menu-drawer__menu-item--active {
+    background: #f7eeea;
+    color: #432136;
+  }
+
+  #header-component .menu-drawer__backdrop {
+    backdrop-filter: brightness(.56) saturate(.82);
+  }
+
+  #header-component .menu-drawer__close-button {
+    color: #432136;
+  }
+}
+
+@media (max-width: 900px) {
+  .sg-how-page__hero-inner {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, .8fr);
+    gap: 26px;
+  }
+
+  .sg-how-page__step-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 749px) {
+  .sg-how-page__hero-inner {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 32px;
+  }
+
+  .sg-how-page__hero-inner--no-image {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sg-how-page__hero-media {
+    max-height: 360px;
+    border-radius: 22px;
+  }
+
+  .sg-how-page__hero-image {
+    max-height: 360px;
+    aspect-ratio: 1.4 / 1;
+  }
+
+  .sg-how-page__step-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sg-how-page__step {
+    min-height: 0;
+  }
+
+  .sg-how-page__cta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .sg-contact-page__content,
+  .sg-contact-page__content--form-only {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sg-contact-page__fields {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

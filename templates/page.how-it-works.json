@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "main": {
+      "type": "sg-how-it-works-page",
+      "blocks": {
+        "step_explore": {
+          "type": "step",
+          "settings": {
+            "heading": "Browse and explore",
+            "description": "Explore the available gifts and save the items you like to a wishlist."
+          }
+        },
+        "step_requirements": {
+          "type": "step",
+          "settings": {
+            "heading": "Share your requirements",
+            "description": "Tell us about your date, location, guest groups, functions and budget."
+          }
+        },
+        "step_proposal": {
+          "type": "step",
+          "settings": {
+            "heading": "Review your proposal",
+            "description": "A gifting specialist prepares a tailored proposal with quantities and personalisation options."
+          }
+        },
+        "step_delivery": {
+          "type": "step",
+          "settings": {
+            "heading": "Confirm and coordinate delivery",
+            "description": "Your concierge coordinates the order and delivery timing with you."
+          }
+        }
+      },
+      "block_order": [
+        "step_explore",
+        "step_requirements",
+        "step_proposal",
+        "step_delivery"
+      ],
+      "settings": {
+        "eyebrow": "Our Process",
+        "intro": "<p>From choosing thoughtful gifts to delivery day, your dedicated gifting team keeps every detail moving.</p>",
+        "steps_heading": "A simple path to thoughtful gifting",
+        "steps_description": "A clear, collaborative process with your preferences and celebration at its centre.",
+        "cta_eyebrow": "Your celebration, thoughtfully considered",
+        "cta_heading": "Ready to start planning?",
+        "cta_text": "Share a few details about your celebration and begin a conversation with our gifting team."
+      }
+    }
+  },
+  "order": ["main"]
+}

@@ -58,10 +58,20 @@
             <label for="SGPriceFilter-{{ section.id }}">{{ section.settings.price_filter_label | escape }}</label>
             <select id="SGPriceFilter-{{ section.id }}" data-sg-filter-price>
               <option value="">{{ section.settings.all_prices_label | escape }}</option>
-              <option value="10000-99999">{{ 10000 | money_without_trailing_zeros }} – {{ 99900 | money_without_trailing_zeros }}</option>
-              <option value="100000-199999">{{ 100000 | money_without_trailing_zeros }} – {{ 199900 | money_without_trailing_zeros }}</option>
-              <option value="200000-299999">{{ 200000 | money_without_trailing_zeros }} – {{ 299900 | money_without_trailing_zeros }}</option>
-              <option value="300000-">{{ 300000 | money_without_trailing_zeros }} {{ section.settings.and_above_label | escape }}</option>
+              {%- for block in section.blocks -%}
+                {%- if block.type == 'price_range' and block.settings.label != blank -%}
+                  {%- liquid
+                    assign sg_price_minimum = block.settings.minimum_price | default: 0
+                    assign sg_price_maximum = block.settings.maximum_price | default: 0
+                  -%}
+                  {%- if sg_price_minimum > 0 or sg_price_maximum > 0 -%}
+                    {%- capture sg_price_range_value -%}
+                      {%- if sg_price_minimum > 0 -%}{{ sg_price_minimum | times: 100 }}{%- endif -%}-{%- if sg_price_maximum > 0 -%}{{ sg_price_maximum | times: 100 }}{%- endif -%}
+                    {%- endcapture -%}
+                    <option value="{{ sg_price_range_value | strip }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</option>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
             </select>
           </div>
         </div>
@@ -117,29 +127,12 @@
             {%- if collection != blank -%}
               {%- liquid
                 assign sg_collection_card_image = collection.featured_image | default: collection.image
-                assign sg_collection_card_asset = blank
-                case collection.handle
-                  when 'return-gifts'
-                    assign sg_collection_card_asset = 'sg-collection-return-gifts.jpg'
-                  when 'welcome-hampers'
-                    assign sg_collection_card_asset = 'sg-collection-welcome-hampers.jpg'
-                  when 'vip-family-gifts'
-                    assign sg_collection_card_asset = 'sg-collection-vip-family-gifts.jpg'
-                  when 'bridal-party-gifts'
-                    assign sg_collection_card_asset = 'sg-collection-bridal-party-gifts.jpg'
-                  when 'function-gifts'
-                    assign sg_collection_card_asset = 'sg-collection-function-gifts.jpg'
-                  when 'trousseau-packing'
-                    assign sg_collection_card_asset = 'sg-collection-trousseau-packing.jpg'
-                endcase
                 assign sg_collection_cards_count = sg_collection_cards_count | plus: 1
               -%}
               <a class="sg-collection-card" href="{{ collection.url }}" data-sg-collection-card data-collection-handle="{{ collection.handle | escape }}" data-collection-title="{{ collection.title | escape }}">
                 <span class="sg-collection-card__media">
                   {%- if sg_collection_card_image != blank -%}
                     {{ sg_collection_card_image | image_url: width: 900 | image_tag: class: 'sg-collection-card__image', widths: '360, 540, 720, 900', sizes: '(min-width: 900px) 30vw, (min-width: 560px) 46vw, 92vw', loading: 'lazy', alt: collection.title }}
-                  {%- elsif sg_collection_card_asset != blank -%}
-                    <img class="sg-collection-card__image" src="{{ sg_collection_card_asset | asset_url }}" alt="{{ collection.title | escape }}" width="267" height="158" loading="lazy">
                   {%- else -%}
                     <span class="sg-collection-card__placeholder" aria-hidden="true">{% render 'sg-icon', name: 'gift' %}</span>
                   {%- endif -%}
@@ -257,6 +250,18 @@
 {% schema %}
 {
   "name": "SG · Collections landing",
+  "max_blocks": 50,
+  "blocks": [
+    {
+      "type": "price_range",
+      "name": "Budget range filter",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Range label" },
+        { "type": "number", "id": "minimum_price", "label": "Minimum price in store currency", "default": 0, "info": "Use 0 to leave the minimum open." },
+        { "type": "number", "id": "maximum_price", "label": "Maximum price in store currency", "default": 0, "info": "Use 0 to leave the maximum open." }
+      ]
+    }
+  ],
   "settings": [
     { "type": "image_picker", "id": "hero_image", "label": "Hero image" },
     { "type": "text", "id": "hero_alt", "label": "Hero image alt text" },
@@ -272,7 +277,6 @@
     { "type": "text", "id": "all_collections_label", "label": "All collections option", "default": "All Functions" },
     { "type": "text", "id": "price_filter_label", "label": "Price filter label", "default": "Price Range (per gift)" },
     { "type": "text", "id": "all_prices_label", "label": "All prices option", "default": "All Ranges" },
-    { "type": "text", "id": "and_above_label", "label": "Price option suffix", "default": "& above" },
     { "type": "text", "id": "type_filter_label", "label": "Product type filter label", "default": "Gift Type" },
     { "type": "text", "id": "all_types_label", "label": "All types option", "default": "All Gift Types" },
     { "type": "text", "id": "clear_filters_label", "label": "Clear filters label", "default": "Clear All" },

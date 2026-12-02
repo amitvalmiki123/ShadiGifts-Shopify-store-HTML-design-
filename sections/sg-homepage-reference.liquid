@@ -1,14 +1,10 @@
 {%- liquid
   assign sg_hero_cta_link = section.settings.hero_cta_link | default: pages.planner.url | default: '/pages/planner'
-  assign sg_about_url = pages.about.url | default: '/pages/about'
-  assign sg_contact_url = pages.contact.url | default: '/pages/contact'
   assign sg_whatsapp_digits = section.settings.whatsapp_number | default: '+919876543210' | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
   assign sg_expert_link = section.settings.expert_link
   if sg_expert_link == blank and sg_whatsapp_digits != blank
     assign sg_expert_link = 'https://wa.me/' | append: sg_whatsapp_digits
   endif
-  assign sg_privacy_url = shop.policies.privacy_policy.url | default: '/policies/privacy-policy'
-  assign sg_terms_url = shop.policies.terms_of_service.url | default: '/policies/terms-of-service'
 -%}
 
 <div class="sg-home-ref" id="sg-home-ref-{{ section.id }}" data-sg-homepage>
@@ -91,16 +87,18 @@
     </div>
   </section>
 
-  <section class="sg-home-ref__container sg-home-ref__promos" aria-label="Shop by occasion and budget">
+  <section class="sg-home-ref__container sg-home-ref__promos" aria-label="{{ section.settings.promos_aria_label | escape }}">
     <article class="sg-home-ref__promo sg-home-ref__promo--occasion">
       <span class="sg-home-ref__promo-icon" aria-hidden="true">{% render 'sg-icon', name: 'gift' %}</span>
       <div class="sg-home-ref__promo-copy">
-        <h2>For Every Occasion</h2>
-        <nav class="sg-home-ref__promo-links" aria-label="Gift occasions">
-          <a href="{{ routes.all_products_collection_url }}/collection-return-gifts">Return Gifts</a>
-          <a href="{{ routes.all_products_collection_url }}/collection-welcome-hampers">Welcome Gifts</a>
-          <a href="{{ routes.all_products_collection_url }}/collection-vip-family-gifts">Special Gifts</a>
-        </nav>
+        {%- if section.settings.occasion_promo_heading != blank -%}<h2>{{ section.settings.occasion_promo_heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.occasion_collection_one != blank or section.settings.occasion_collection_two != blank or section.settings.occasion_collection_three != blank -%}
+          <nav class="sg-home-ref__promo-links" aria-label="{{ section.settings.occasion_links_aria_label | escape }}">
+            {%- if section.settings.occasion_collection_one != blank -%}<a href="{{ section.settings.occasion_collection_one.url }}">{{ section.settings.occasion_collection_one.title | escape }}</a>{%- endif -%}
+            {%- if section.settings.occasion_collection_two != blank -%}<a href="{{ section.settings.occasion_collection_two.url }}">{{ section.settings.occasion_collection_two.title | escape }}</a>{%- endif -%}
+            {%- if section.settings.occasion_collection_three != blank -%}<a href="{{ section.settings.occasion_collection_three.url }}">{{ section.settings.occasion_collection_three.title | escape }}</a>{%- endif -%}
+          </nav>
+        {%- endif -%}
       </div>
       <div class="sg-home-ref__promo-art sg-home-ref__promo-art--occasion" aria-hidden="true">
         {%- if section.settings.occasion_banner_image != blank -%}
@@ -114,13 +112,22 @@
     <article class="sg-home-ref__promo sg-home-ref__promo--budget">
       <span class="sg-home-ref__promo-icon" aria-hidden="true">{% render 'sg-icon', name: 'layers' %}</span>
       <div class="sg-home-ref__promo-copy">
-        <h2>For Every Budget</h2>
-        <nav class="sg-home-ref__budget-links" aria-label="Shop gifts by budget">
-          <a href="{{ routes.all_products_collection_url }}?filter.v.price.lte=500">Under ₹500</a>
-          <a href="{{ routes.all_products_collection_url }}?filter.v.price.gte=500&amp;filter.v.price.lte=1000">₹500 – ₹1,000</a>
-          <a href="{{ routes.all_products_collection_url }}?filter.v.price.gte=1000&amp;filter.v.price.lte=2500">₹1,000 – ₹2,500</a>
-          <a href="{{ routes.all_products_collection_url }}?filter.v.price.gte=2500">Above ₹2,500</a>
-        </nav>
+        {%- if section.settings.budget_promo_heading != blank -%}<h2>{{ section.settings.budget_promo_heading | escape }}</h2>{%- endif -%}
+        {%- assign sg_budget_links_count = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'budget_range' and block.settings.label != blank and block.settings.link != blank -%}
+            {%- assign sg_budget_links_count = sg_budget_links_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endfor -%}
+        {%- if sg_budget_links_count > 0 -%}
+          <nav class="sg-home-ref__budget-links" aria-label="{{ section.settings.budget_links_aria_label | escape }}">
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'budget_range' and block.settings.label != blank and block.settings.link != blank -%}
+                <a href="{{ block.settings.link }}" {{ block.shopify_attributes }}>{{ block.settings.label | escape }}</a>
+              {%- endif -%}
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
       </div>
       <div class="sg-home-ref__promo-art sg-home-ref__promo-art--budget" aria-hidden="true">
         {%- if section.settings.budget_banner_image != blank -%}
@@ -173,20 +180,23 @@
 
   <footer class="sg-home-ref__footer">
     <div class="sg-home-ref__container">
-      <nav class="sg-home-ref__footer-nav" aria-label="Footer navigation">
-        <a href="{{ routes.root_url }}">Home</a>
-        <a href="{{ routes.collections_url }}">Gift Collections</a>
-        <a href="#sg-home-how">How It Works</a>
-        <a href="{{ sg_about_url }}">About Us</a>
-        <a href="{{ sg_contact_url }}">Contact</a>
-      </nav>
-      <div class="sg-home-ref__footer-legal">
-        <p>© {{ 'now' | date: '%Y' }} ShaadiGifts. All rights reserved.</p>
-        <nav aria-label="Legal links">
-          <a href="{{ sg_privacy_url }}">Privacy Policy</a>
-          <span aria-hidden="true"></span>
-          <a href="{{ sg_terms_url }}">Terms &amp; Conditions</a>
+      {%- if section.settings.footer_menu != blank and section.settings.footer_menu.links != blank -%}
+        <nav class="sg-home-ref__footer-nav" aria-label="{{ section.settings.footer_menu_aria_label | escape }}">
+          {%- for link in section.settings.footer_menu.links -%}
+            <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+          {%- endfor -%}
         </nav>
+      {%- endif -%}
+      <div class="sg-home-ref__footer-legal">
+        <p>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+        {%- if section.settings.footer_legal_menu != blank and section.settings.footer_legal_menu.links != blank -%}
+          <nav aria-label="{{ section.settings.footer_legal_menu_aria_label | escape }}">
+            {%- for link in section.settings.footer_legal_menu.links -%}
+              {%- unless forloop.first -%}<span aria-hidden="true"></span>{%- endunless -%}
+              <a href="{{ link.url }}" {% if link.current %}aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endfor -%}
+          </nav>
+        {%- endif -%}
       </div>
     </div>
   </footer>
@@ -197,7 +207,7 @@
   "name": "SG · Homepage reference",
   "tag": "div",
   "class": "section-wrapper sg-home-reference-section",
-  "max_blocks": 12,
+  "max_blocks": 50,
   "settings": [
     { "type": "image_picker", "id": "hero_image", "label": "Hero photograph" },
     { "type": "text", "id": "hero_image_alt", "label": "Hero image alt text", "default": "An Indian couple surrounded by thoughtfully wrapped wedding gifts" },
@@ -214,12 +224,24 @@
     { "type": "text", "id": "experience_image_alt", "label": "How-it-works image alt text", "default": "An Indian family choosing wedding gifts with a gifting consultant" },
     { "type": "text", "id": "collections_heading", "label": "Collections heading", "default": "Explore Our Gift Collections" },
     { "type": "textarea", "id": "collections_description", "label": "Collections description", "default": "Thoughtful gifts for every wedding function, occasion and budget." },
+    { "type": "text", "id": "promos_aria_label", "label": "Promo area accessibility label", "default": "Shop by occasion and budget" },
+    { "type": "text", "id": "occasion_promo_heading", "label": "Occasion promo heading", "default": "For Every Occasion" },
+    { "type": "text", "id": "occasion_links_aria_label", "label": "Occasion links accessibility label", "default": "Gift occasions" },
+    { "type": "collection", "id": "occasion_collection_one", "label": "Occasion collection one" },
+    { "type": "collection", "id": "occasion_collection_two", "label": "Occasion collection two" },
+    { "type": "collection", "id": "occasion_collection_three", "label": "Occasion collection three" },
+    { "type": "text", "id": "budget_promo_heading", "label": "Budget promo heading", "default": "For Every Budget" },
+    { "type": "text", "id": "budget_links_aria_label", "label": "Budget links accessibility label", "default": "Shop gifts by budget" },
     { "type": "image_picker", "id": "occasion_banner_image", "label": "Occasion banner photograph" },
     { "type": "image_picker", "id": "budget_banner_image", "label": "Budget banner photograph" },
     { "type": "image_picker", "id": "why_image", "label": "Why-choose photograph" },
     { "type": "text", "id": "why_heading", "label": "Why-choose heading", "default": "Why Choose ShaadiGifts" },
     { "type": "text", "id": "expert_label", "label": "Expert button label", "default": "Talk to an Expert" },
-    { "type": "url", "id": "expert_link", "label": "Expert button link", "info": "Leave blank to link to the WhatsApp number above." }
+    { "type": "url", "id": "expert_link", "label": "Expert button link", "info": "Leave blank to link to the WhatsApp number above." },
+    { "type": "link_list", "id": "footer_menu", "label": "Homepage footer menu", "default": "main-menu" },
+    { "type": "text", "id": "footer_menu_aria_label", "label": "Footer menu accessibility label", "default": "Footer navigation" },
+    { "type": "link_list", "id": "footer_legal_menu", "label": "Footer legal menu" },
+    { "type": "text", "id": "footer_legal_menu_aria_label", "label": "Footer legal menu accessibility label", "default": "Legal links" }
   ],
   "blocks": [
     {
@@ -244,6 +266,14 @@
         { "type": "url", "id": "link", "label": "Card link", "info": "Leave blank to link to products with the tag above." },
         { "type": "image_picker", "id": "image", "label": "Card photograph" },
         { "type": "text", "id": "asset_name", "label": "Fallback theme image filename", "default": "sg-home-haldi.jpg" }
+      ]
+    },
+    {
+      "type": "budget_range",
+      "name": "Budget link",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Budget range label" },
+        { "type": "url", "id": "link", "label": "Budget destination link", "info": "Choose a collection, filtered collection, or other storefront destination." }
       ]
     },
     {

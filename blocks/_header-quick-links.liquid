@@ -1,5 +1,4 @@
 {% liquid
-  assign price_link = block.settings.price_link | default: routes.collections_url
   assign wishlist_link = block.settings.wishlist_link | default: '/pages/wishlist'
   assign planner_link = block.settings.planner_link | default: '/pages/planner'
   assign whatsapp_number = block.settings.whatsapp_number | default: '+919876543210'
@@ -13,8 +12,8 @@
   style="--sg-header-accent: {{ block.settings.accent_color | escape }}; --sg-header-accent-hover: {{ block.settings.accent_hover_color | escape }}; --sg-header-highlight: {{ block.settings.highlight_color | escape }}; --sg-header-action-text: {{ block.settings.button_text_color | escape }}; --sg-header-price-text: {{ block.settings.price_text_color | escape }};"
   {{ block.shopify_attributes }}
 >
-  {% if block.settings.show_price_link and block.settings.price_label != blank %}
-    <a class="sg-header-quick-links__link sg-header-quick-links__price" href="{{ price_link | escape }}">
+  {% if block.settings.show_price_link and block.settings.price_label != blank and block.settings.price_link != blank %}
+    <a class="sg-header-quick-links__link sg-header-quick-links__price" href="{{ block.settings.price_link | escape }}">
       <span class="sg-header-quick-links__icon">{% render 'sg-icon', name: 'tag' %}</span>
       <span>{{ block.settings.price_label | escape }}</span>
     </a>
@@ -36,9 +35,6 @@
     <a class="sg-header-quick-links__link sg-header-quick-links__whatsapp" href="https://wa.me/{{ whatsapp_digits | escape }}" target="_blank" rel="noopener noreferrer" aria-label="Chat with ShaadiGifts on WhatsApp">
       <span class="sg-header-quick-links__icon">{% render 'sg-icon', name: 'whatsapp' %}</span>
     </a>
-    <button class="sg-header-quick-links__link sg-header-quick-links__menu" type="button" data-sg-home-menu-toggle aria-label="Open menu" aria-haspopup="dialog">
-      <span class="sg-header-quick-links__icon">{% render 'sg-icon', name: 'menu' %}</span>
-    </button>
   {% endif %}
 </nav>
 
@@ -97,13 +93,12 @@
       "type": "checkbox",
       "id": "show_price_link",
       "label": "Show price range link",
-      "default": true
+      "default": false
     },
     {
       "type": "text",
       "id": "price_label",
       "label": "Price range label",
-      "default": "₹100 – ₹999",
       "visible_if": "{{ block.settings.show_price_link }}"
     },
     {

@@ -1,16 +1,3 @@
-{%- liquid
-  assign sg_menu_collection_links = blank
-  assign sg_main_menu = linklists['main-menu']
-  if sg_main_menu != blank
-    for sg_menu_link in sg_main_menu.links
-      assign sg_menu_link_title = sg_menu_link.title | downcase | strip
-      if sg_menu_link_title == 'collections'
-        assign sg_menu_collection_links = sg_menu_link.links | where: 'type', 'collection_link'
-        break
-      endif
-    endfor
-  endif
--%}
 <section class="sg-section sg-collections" id="sg-collections-{{ section.id }}" {{ section.shopify_attributes }}>
   <div class="sg-shell-width">
     <header class="sg-section-heading">
@@ -43,29 +30,6 @@
               <span class="sg-collection-card__arrow" aria-hidden="true">{% render 'sg-icon', name: 'arrow' %}</span>
             </span>
           </a>
-        {%- endfor -%}
-      </div>
-    {%- elsif sg_menu_collection_links != blank -%}
-      <div class="sg-collection-grid">
-        {%- for menu_collection_link in sg_menu_collection_links limit: 4 -%}
-          {%- assign collection = menu_collection_link.object -%}
-          {%- if collection != blank -%}
-            {%- assign sg_collection_image = collection.featured_image | default: collection.image -%}
-            <a class="sg-collection-card" href="{{ menu_collection_link.url }}">
-              <span class="sg-collection-card__media">
-                {%- if sg_collection_image != blank -%}
-                  {{ sg_collection_image | image_url: width: 900 | image_tag: class: 'sg-collection-card__image', widths: '360, 540, 720, 900', sizes: '(min-width: 1100px) 23vw, (min-width: 600px) 46vw, 92vw', loading: 'lazy', alt: menu_collection_link.title }}
-                {%- else -%}
-                  <span class="sg-collection-card__placeholder" aria-hidden="true">{% render 'sg-icon', name: 'gift' %}</span>
-                {%- endif -%}
-              </span>
-              <span class="sg-collection-card__meta">
-                <span class="sg-collection-card__title">{{ menu_collection_link.title | escape }}</span>
-                {%- if section.settings.show_product_count -%}<span class="sg-collection-card__count">{{ collection.products_count }} gifts</span>{%- endif -%}
-                <span class="sg-collection-card__arrow" aria-hidden="true">{% render 'sg-icon', name: 'arrow' %}</span>
-              </span>
-            </a>
-          {%- endif -%}
         {%- endfor -%}
       </div>
     {%- endif -%}
