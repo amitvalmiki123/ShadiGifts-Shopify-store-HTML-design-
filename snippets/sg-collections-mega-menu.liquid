@@ -1,0 +1,28 @@
+{%- comment -%}
+  Optional compact navigation renderer for a Shopify Navigation item.
+  Pass the selected menu's parent link as `parent_link`; all labels and URLs
+  are sourced from its nested links.
+{%- endcomment -%}
+{%- assign sg_mega_variant = variant | default: 'desktop' -%}
+{%- if parent_link != blank and parent_link.links != blank -%}
+  <nav class="sg-header-mega sg-header-mega--{{ sg_mega_variant }}" aria-label="{{ parent_link.title | escape }}">
+    {%- for child_link in parent_link.links -%}
+      <section class="sg-header-mega__group">
+        {%- if child_link.links != blank -%}
+          <h3 class="sg-header-mega__heading">
+            <a href="{{ child_link.url }}">{{ child_link.title | escape }}</a>
+          </h3>
+          <ul class="sg-header-mega__links" role="list">
+            {%- for grandchild_link in child_link.links -%}
+              <li><a href="{{ grandchild_link.url }}">{{ grandchild_link.title | escape }}</a></li>
+            {%- endfor -%}
+          </ul>
+        {%- else -%}
+          <ul class="sg-header-mega__links" role="list">
+            <li><a href="{{ child_link.url }}">{{ child_link.title | escape }}</a></li>
+          </ul>
+        {%- endif -%}
+      </section>
+    {%- endfor -%}
+  </nav>
+{%- endif -%}

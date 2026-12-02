@@ -1,0 +1,129 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "type": "header",
+  "name": "t:names.header",
+  "sections": {
+    "header_announcements_9jGBFp": {
+      "type": "header-announcements",
+      "blocks": {},
+      "block_order": [],
+      "name": "t:names.announcement_bar",
+      "settings": {
+        "speed": 5,
+        "section_width": "full-width",
+        "background_color": "#5B0C23",
+        "divider_width": 1,
+        "divider_color": "#B8862B",
+        "padding-block-start": 0,
+        "padding-block-end": 0,
+        "show_service_info": true,
+        "info_bar_label": "Store information",
+        "serving_text": "Serving India & Worldwide",
+        "delivery_text": "International Delivery",
+        "quality_text": "Quality Assured",
+        "whatsapp_label": "Chat on WhatsApp",
+        "whatsapp_number": "+919876543210",
+        "phone_display": "+91 98765 43210",
+        "phone_number": "+919876543210",
+        "show_announcement_messages": false,
+        "text_color": "#FFFFFF",
+        "accent_color": "#E3C27A"
+      }
+    },
+    "header_section": {
+      "type": "header",
+      "blocks": {
+        "header-logo": {
+          "type": "_header-logo",
+          "static": true,
+          "settings": {
+            "hide_logo_on_home_page": false,
+            "padding-block-start": 0,
+            "padding-block-end": 0
+          },
+          "blocks": {}
+        },
+        "header-menu": {
+          "type": "_header-menu",
+          "static": true,
+          "settings": {
+            "menu": "main-menu",
+            "type_font_primary_size": "0.875rem",
+            "menu_font_style": "inverse",
+            "type_font_primary_link": "body",
+            "type_case_primary_link": "none",
+            "menu_style": "collection_images",
+            "featured_products_aspect_ratio": "4 / 5",
+            "featured_collections_aspect_ratio": "16 / 9",
+            "image_border_radius": 0,
+            "navigation_bar": false,
+            "drawer_accordion": false,
+            "drawer_accordion_expand_first": false,
+            "drawer_dividers": false
+          },
+          "blocks": {}
+        },
+        "header-quick-links": {
+          "type": "_header-quick-links",
+          "static": true,
+          "settings": {
+            "quick_links_label": "Quick links",
+            "show_wishlist_link": true,
+            "wishlist_label": "Wishlist",
+            "wishlist_link": "/pages/wishlist",
+            "show_planner_link": true,
+            "planner_label": "Plan My Wedding Gifting",
+            "planner_link": "/pages/planner",
+            "show_cart": false,
+            "accent_color": "#7A1230",
+            "accent_hover_color": "#5B0C23",
+            "highlight_color": "#E3C27A",
+            "button_text_color": "#FFFFFF",
+            "price_text_color": "#F7E3A8"
+          },
+          "blocks": {}
+        }
+      },
+      "settings": {
+        "logo_position": "left",
+        "menu_position": "center",
+        "menu_row": "top",
+        "show_search": false,
+        "search_position": "right",
+        "search_row": "top",
+        "show_country": false,
+        "country_selector_style": false,
+        "show_language": false,
+        "localization_font": "heading",
+        "localization_font_size": "0.875rem",
+        "localization_position": "right",
+        "localization_row": "top",
+        "section_width": "page-width",
+        "section_height": "standard",
+        "enable_sticky_header": "always",
+        "divider_width": 0,
+        "divider_size": "page-width",
+        "border_width": 0,
+        "background_color_top": "#FDF7F0",
+        "enable_transparent_header_home": false,
+        "enable_transparent_header_product": false,
+        "enable_transparent_header_collection": false,
+        "text_color_top": "#5B0C23",
+        "background_color_bottom": "#FDF7F0",
+        "text_color_bottom": "#2B1A1A"
+      }
+    }
+  },
+  "order": [
+    "header_announcements_9jGBFp",
+    "header_section"
+  ]
+}

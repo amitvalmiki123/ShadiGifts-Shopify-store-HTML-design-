@@ -1,0 +1,111 @@
+{%- liquid
+  assign sg_contact_heading = section.settings.heading | default: page.title
+  assign sg_contact_phone_uri = section.settings.contact_phone | remove: ' ' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+  assign sg_has_contact_details = false
+  if section.settings.details_heading != blank or section.settings.details_text != blank or section.settings.contact_email != blank or section.settings.contact_phone != blank
+    assign sg_has_contact_details = true
+  endif
+-%}
+<section class="sg-contact-page" id="sg-contact-page-{{ section.id }}" {{ section.shopify_attributes }}>
+  <header class="sg-contact-page__hero">
+    <div class="sg-shell-width sg-contact-page__hero-inner">
+      <nav class="sg-contact-page__crumbs" aria-label="{{ section.settings.breadcrumb_label | escape }}">
+        <a href="{{ routes.root_url }}">{{ section.settings.home_label | escape }}</a>
+        <span aria-hidden="true">›</span>
+        <span aria-current="page">{{ sg_contact_heading | escape }}</span>
+      </nav>
+      {%- if section.settings.eyebrow != blank -%}<p class="sg-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
+      <h1>{{ sg_contact_heading | escape }}</h1>
+      {%- if section.settings.intro != blank -%}
+        <div class="sg-contact-page__intro rte">{{ section.settings.intro }}</div>
+      {%- elsif page.content != blank -%}
+        <div class="sg-contact-page__intro rte">{{ page.content }}</div>
+      {%- endif -%}
+    </div>
+  </header>
+
+  <div class="sg-shell-width sg-contact-page__content{% unless sg_has_contact_details %} sg-contact-page__content--form-only{% endunless %}">
+    {%- if sg_has_contact_details -%}
+      <aside class="sg-contact-page__details">
+        {%- if section.settings.details_heading != blank -%}<h2>{{ section.settings.details_heading | escape }}</h2>{%- endif -%}
+        {%- if section.settings.details_text != blank -%}<div class="rte">{{ section.settings.details_text }}</div>{%- endif -%}
+        {%- if section.settings.contact_email != blank -%}
+          <p class="sg-contact-page__detail">
+            <span>{{ section.settings.email_detail_label | escape }}</span>
+            <a href="mailto:{{ section.settings.contact_email | escape }}">{{ section.settings.contact_email | escape }}</a>
+          </p>
+        {%- endif -%}
+        {%- if section.settings.contact_phone != blank -%}
+          <p class="sg-contact-page__detail">
+            <span>{{ section.settings.phone_detail_label | escape }}</span>
+            <a href="tel:{{ sg_contact_phone_uri | escape }}">{{ section.settings.contact_phone | escape }}</a>
+          </p>
+        {%- endif -%}
+      </aside>
+    {%- endif -%}
+
+    <div class="sg-contact-page__form-card">
+      {%- if section.settings.form_heading != blank -%}<h2>{{ section.settings.form_heading | escape }}</h2>{%- endif -%}
+      {%- if section.settings.form_description != blank -%}<p class="sg-contact-page__form-description">{{ section.settings.form_description | escape }}</p>{%- endif -%}
+      {% form 'contact', id: 'SGContactForm', class: 'sg-contact-page__form' %}
+        {%- if form.posted_successfully? -%}
+          <div class="sg-contact-page__success" role="status">{{ section.settings.success_message | escape }}</div>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <div class="sg-contact-page__errors" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="sg-contact-page__fields">
+          <div class="sg-contact-page__field">
+            <label for="SGContactName-{{ section.id }}">{{ section.settings.name_label | escape }}</label>
+            <input id="SGContactName-{{ section.id }}" type="text" name="contact[name]" autocomplete="name" value="{{ form.name | escape }}">
+          </div>
+          <div class="sg-contact-page__field">
+            <label for="SGContactEmail-{{ section.id }}">{{ section.settings.email_label | escape }}</label>
+            <input id="SGContactEmail-{{ section.id }}" type="email" name="contact[email]" autocomplete="email" autocorrect="off" autocapitalize="off" value="{{ form.email | escape }}" required>
+          </div>
+          <div class="sg-contact-page__field">
+            <label for="SGContactPhone-{{ section.id }}">{{ section.settings.phone_label | escape }}</label>
+            <input id="SGContactPhone-{{ section.id }}" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone | escape }}">
+          </div>
+          <div class="sg-contact-page__field sg-contact-page__field--message">
+            <label for="SGContactMessage-{{ section.id }}">{{ section.settings.message_label | escape }}</label>
+            <textarea id="SGContactMessage-{{ section.id }}" name="contact[body]" rows="6" required>{{ form.body | escape }}</textarea>
+          </div>
+        </div>
+        <button class="sg-button sg-button--primary" type="submit">{{ section.settings.submit_label | escape }}{% render 'sg-icon', name: 'arrow' %}</button>
+      {% endform %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "SG · Contact page",
+  "tag": "section",
+  "class": "section-wrapper sg-contact-page-section",
+  "settings": [
+    { "type": "text", "id": "breadcrumb_label", "label": "Breadcrumb accessibility label", "default": "Breadcrumb" },
+    { "type": "text", "id": "home_label", "label": "Home breadcrumb label", "default": "Home" },
+    { "type": "text", "id": "eyebrow", "label": "Hero eyebrow", "default": "We're here to help" },
+    { "type": "text", "id": "heading", "label": "Page heading", "info": "Leave blank to use the page title." },
+    { "type": "richtext", "id": "intro", "label": "Introduction", "info": "If blank, the page's Shopify content is shown instead." },
+    { "type": "header", "content": "Contact details" },
+    { "type": "text", "id": "details_heading", "label": "Details heading" },
+    { "type": "richtext", "id": "details_text", "label": "Details text" },
+    { "type": "text", "id": "email_detail_label", "label": "Email detail label", "default": "Email" },
+    { "type": "text", "id": "contact_email", "label": "Contact email" },
+    { "type": "text", "id": "phone_detail_label", "label": "Phone detail label", "default": "Phone" },
+    { "type": "text", "id": "contact_phone", "label": "Contact phone" },
+    { "type": "header", "content": "Contact form" },
+    { "type": "text", "id": "form_heading", "label": "Form heading", "default": "Send us a message" },
+    { "type": "textarea", "id": "form_description", "label": "Form description" },
+    { "type": "text", "id": "name_label", "label": "Name field label", "default": "Your name" },
+    { "type": "text", "id": "email_label", "label": "Email field label", "default": "Email address" },
+    { "type": "text", "id": "phone_label", "label": "Phone field label", "default": "Phone number (optional)" },
+    { "type": "text", "id": "message_label", "label": "Message field label", "default": "How can we help?" },
+    { "type": "text", "id": "submit_label", "label": "Submit button label", "default": "Send message" },
+    { "type": "text", "id": "success_message", "label": "Success message", "default": "Thank you for getting in touch. We will respond as soon as we can." }
+  ],
+  "presets": [{ "name": "SG · Contact page" }]
+}
+{% endschema %}

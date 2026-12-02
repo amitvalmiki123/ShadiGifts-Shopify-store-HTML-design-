@@ -1,0 +1,137 @@
+{
+  "sections": {
+    "sg_homepage_reference": {
+      "type": "sg-homepage-reference",
+      "blocks": {
+        "promise_choose": {
+          "type": "promise",
+          "settings": {
+            "icon": "cursor",
+            "heading": "You Choose",
+            "description": "Explore and select from curated gifts"
+          }
+        },
+        "promise_pack": {
+          "type": "promise",
+          "settings": {
+            "icon": "gift",
+            "heading": "We Pack",
+            "description": "Premium, ready-to-gift packaging"
+          }
+        },
+        "promise_deliver": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "heading": "We Deliver",
+            "description": "On time, anywhere you need"
+          }
+        },
+        "occasion_haldi": {
+          "type": "occasion",
+          "settings": {
+            "title": "Haldi Gifts",
+            "tag": "occasion-haldi",
+            "asset_name": "sg-home-haldi.jpg"
+          }
+        },
+        "occasion_mehendi": {
+          "type": "occasion",
+          "settings": {
+            "title": "Mehendi Gifts",
+            "tag": "occasion-mehendi",
+            "asset_name": "sg-home-mehendi.jpg"
+          }
+        },
+        "occasion_sangeet": {
+          "type": "occasion",
+          "settings": {
+            "title": "Sangeet Gifts",
+            "tag": "occasion-sangeet",
+            "asset_name": "sg-home-sangeet.jpg"
+          }
+        },
+        "occasion_wedding": {
+          "type": "occasion",
+          "settings": {
+            "title": "Wedding Gifts",
+            "tag": "occasion-wedding",
+            "asset_name": "sg-home-wedding.jpg"
+          }
+        },
+        "occasion_reception": {
+          "type": "occasion",
+          "settings": {
+            "title": "Reception Gifts",
+            "tag": "occasion-reception",
+            "asset_name": "sg-home-reception.jpg"
+          }
+        },
+        "benefit_selection": {
+          "type": "benefit",
+          "settings": {
+            "icon": "diamond",
+            "heading": "Wide Selection",
+            "description": "Gifts for every wedding need"
+          }
+        },
+        "benefit_packaging": {
+          "type": "benefit",
+          "settings": {
+            "icon": "gift",
+            "heading": "Elegant Packaging",
+            "description": "Premium & wedding-ready"
+          }
+        },
+        "benefit_delivery": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "heading": "Reliable Delivery",
+            "description": "On time, every time"
+          }
+        },
+        "benefit_personal": {
+          "type": "benefit",
+          "settings": {
+            "icon": "heart",
+            "heading": "Personal Touch",
+            "description": "Customisation to make it special"
+          }
+        }
+      },
+      "block_order": [
+        "promise_choose",
+        "promise_pack",
+        "promise_deliver",
+        "occasion_haldi",
+        "occasion_mehendi",
+        "occasion_sangeet",
+        "occasion_wedding",
+        "occasion_reception",
+        "benefit_selection",
+        "benefit_packaging",
+        "benefit_delivery",
+        "benefit_personal"
+      ],
+      "settings": {
+        "hero_image_alt": "An Indian couple surrounded by thoughtfully wrapped wedding gifts",
+        "hero_eyebrow": "Planning a wedding?",
+        "hero_heading_first": "Need Gifts",
+        "hero_heading_emphasis": "for",
+        "hero_heading_second": "Your Guests,",
+        "hero_heading_third": "Family & Friends?",
+        "hero_description": "Curated, premium and personalised gifts for every wedding celebration.",
+        "hero_cta_label": "Plan Your Gifts",
+        "hero_cta_link": "/pages/planner",
+        "whatsapp_number": "+919876543210",
+        "experience_image_alt": "An Indian family choosing wedding gifts with a gifting consultant",
+        "collections_heading": "Explore Our Gift Collections",
+        "collections_description": "Thoughtful gifts for every wedding function, occasion and budget.",
+        "why_heading": "Why Choose ShaadiGifts",
+        "expert_label": "Talk to an Expert"
+      }
+    }
+  },
+  "order": ["sg_homepage_reference"]
+}

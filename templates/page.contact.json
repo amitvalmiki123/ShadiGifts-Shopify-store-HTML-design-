@@ -1,0 +1,9 @@
+{
+  "sections": {
+    "main": {
+      "type": "sg-contact-page",
+      "settings": {}
+    }
+  },
+  "order": ["main"]
+}
