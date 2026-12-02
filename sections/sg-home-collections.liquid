@@ -1,0 +1,71 @@
+<div class="sg-home-ref" id="sg-home-collections-{{ section.id }}" data-sg-home-collections {{ section.shopify_attributes }}>
+  <section class="sg-home-ref__container sg-home-ref__collections" aria-labelledby="sg-home-ref-collections-heading-{{ section.id }}">
+    <div class="sg-home-ref__section-mark" aria-hidden="true"><span></span>{% render 'sg-icon', name: 'gift' %}<span></span></div>
+    <header class="sg-home-ref__section-heading">
+      <h2 id="sg-home-ref-collections-heading-{{ section.id }}">{{ section.settings.collections_heading | escape }}</h2>
+      {%- if section.settings.collections_description != blank -%}<p>{{ section.settings.collections_description | escape }}</p>{%- endif -%}
+    </header>
+    <div class="sg-home-ref__occasion-grid">
+      {%- for block in section.blocks -%}
+        {%- if block.type == 'occasion' -%}
+          {%- liquid
+            assign sg_card_url = block.settings.link
+            if sg_card_url == blank and block.settings.tag != blank
+              assign sg_card_url = routes.all_products_collection_url | append: '/' | append: block.settings.tag
+            endif
+            assign sg_card_asset = block.settings.asset_name | default: 'sg-home-haldi.jpg'
+            assign sg_card_image_alt = block.settings.image.alt | default: block.settings.title
+          -%}
+          <a class="sg-home-ref__occasion-card" href="{{ sg_card_url | default: routes.collections_url | escape }}" {{ block.shopify_attributes }}>
+            <span class="sg-home-ref__occasion-media">
+              {%- if block.settings.image != blank -%}
+                {{ block.settings.image | image_url: width: 760 | image_tag: class: 'sg-home-ref__occasion-image', widths: '320, 480, 640, 760', sizes: '(min-width: 1000px) 19vw, (min-width: 640px) 32vw, 80vw', loading: 'lazy', alt: sg_card_image_alt }}
+              {%- else -%}
+                <img class="sg-home-ref__occasion-image" src="{{ sg_card_asset | asset_url }}" alt="{{ block.settings.title | escape }}" width="760" height="520" loading="lazy">
+              {%- endif -%}
+            </span>
+            <span class="sg-home-ref__occasion-title">{{ block.settings.title | escape }}</span>
+          </a>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "SG · Gift Collections",
+  "tag": "div",
+  "class": "section-wrapper sg-home-reference-section",
+  "settings": [
+    { "type": "text", "id": "collections_heading", "label": "Collections heading", "default": "Explore Our Gift Collection" },
+    { "type": "textarea", "id": "collections_description", "label": "Collections description", "default": "Thoughtful gifts for every wedding function, occasion and budget." }
+  ],
+  "blocks": [
+    {
+      "type": "occasion",
+      "name": "Wedding function card",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Card title", "default": "Haldi Gifts" },
+        { "type": "text", "id": "tag", "label": "Product tag", "default": "occasion-haldi" },
+        { "type": "url", "id": "link", "label": "Card link", "info": "Leave blank to link to products with the tag above." },
+        { "type": "image_picker", "id": "image", "label": "Card photograph" },
+        { "type": "text", "id": "asset_name", "label": "Fallback theme image filename", "default": "sg-home-haldi.jpg" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "SG · Gift Collections",
+      "blocks": [
+        { "type": "occasion", "settings": { "title": "Haldi Gifts", "tag": "occasion-haldi", "asset_name": "sg-home-haldi.jpg" } },
+        { "type": "occasion", "settings": { "title": "Mehendi Gifts", "tag": "occasion-mehendi", "asset_name": "sg-home-mehendi.jpg" } },
+        { "type": "occasion", "settings": { "title": "Sangeet Gifts", "tag": "occasion-sangeet", "asset_name": "sg-home-sangeet.jpg" } },
+        { "type": "occasion", "settings": { "title": "Wedding Gifts", "tag": "occasion-wedding", "asset_name": "sg-home-wedding.jpg" } },
+        { "type": "occasion", "settings": { "title": "Reception Gifts", "tag": "occasion-reception", "asset_name": "sg-home-reception.jpg" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

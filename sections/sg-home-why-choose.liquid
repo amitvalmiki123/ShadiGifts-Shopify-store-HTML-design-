@@ -1,0 +1,94 @@
+{%- liquid
+  assign sg_whatsapp_digits = section.settings.whatsapp_number | default: '+919876543210' | remove: ' ' | remove: '+' | remove: '-' | remove: '(' | remove: ')' | remove: '.'
+  assign sg_expert_link = section.settings.expert_link
+  if sg_expert_link == blank and sg_whatsapp_digits != blank
+    assign sg_expert_link = 'https://wa.me/' | append: sg_whatsapp_digits
+  endif
+  assign sg_why_image_alt = section.settings.why_image_alt | default: section.settings.why_image.alt | default: 'An elegant wedding gift box with flowers'
+-%}
+<div class="sg-home-ref" id="sg-home-why-{{ section.id }}" data-sg-home-why {{ section.shopify_attributes }}>
+  <section class="sg-home-ref__container sg-home-ref__why" aria-labelledby="sg-home-ref-why-heading-{{ section.id }}">
+    <div class="sg-home-ref__why-panel">
+      <div class="sg-home-ref__why-photo">
+        {%- if section.settings.why_image != blank -%}
+          {{ section.settings.why_image | image_url: width: 700 | image_tag: class: 'sg-home-ref__why-image', widths: '320, 480, 600, 700', sizes: '(min-width: 1000px) 22vw, 36vw', loading: 'lazy', alt: sg_why_image_alt }}
+        {%- else -%}
+          <img class="sg-home-ref__why-image" src="{{ 'sg-home-hero.jpg' | asset_url }}" alt="{{ sg_why_image_alt | escape }}" width="700" height="620" loading="lazy">
+        {%- endif -%}
+      </div>
+      <div class="sg-home-ref__why-content">
+        <header class="sg-home-ref__why-heading">
+          <span aria-hidden="true"></span>
+          <h2 id="sg-home-ref-why-heading-{{ section.id }}">{{ section.settings.why_heading | escape }}</h2>
+          <span aria-hidden="true"></span>
+        </header>
+        <div class="sg-home-ref__benefits">
+          {%- for block in section.blocks -%}
+            {%- if block.type == 'benefit' -%}
+              <article class="sg-home-ref__benefit" {{ block.shopify_attributes }}>
+                <span class="sg-home-ref__benefit-icon">{% render 'sg-icon', name: block.settings.icon %}</span>
+                <h3>{{ block.settings.heading | escape }}</h3>
+                <p>{{ block.settings.description | escape }}</p>
+              </article>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if sg_expert_link != blank and section.settings.expert_label != blank -%}
+          <div class="sg-home-ref__expert-row">
+            <span aria-hidden="true"></span>
+            <a class="sg-home-ref__button sg-home-ref__button--expert" href="{{ sg_expert_link | escape }}" target="_blank" rel="noopener noreferrer">
+              {% render 'sg-icon', name: 'whatsapp' %}
+              <span>{{ section.settings.expert_label | escape }}</span>
+              {% render 'sg-icon', name: 'arrow' %}
+            </a>
+            <span aria-hidden="true"></span>
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "SG · Why Choose Us",
+  "tag": "div",
+  "class": "section-wrapper sg-home-reference-section",
+  "settings": [
+    { "type": "image_picker", "id": "why_image", "label": "Why-choose photograph" },
+    { "type": "text", "id": "why_image_alt", "label": "Why-choose image alt text", "default": "An elegant wedding gift box with flowers" },
+    { "type": "text", "id": "why_heading", "label": "Why-choose heading", "default": "Why Choose ShaadiGifts" },
+    { "type": "text", "id": "whatsapp_number", "label": "WhatsApp number, international format", "default": "+919876543210" },
+    { "type": "text", "id": "expert_label", "label": "Expert button label", "default": "Talk to an Expert" },
+    { "type": "url", "id": "expert_link", "label": "Expert button link", "info": "Leave blank to link to the WhatsApp number above." }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Why choose us benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "default": "diamond", "options": [
+          { "value": "diamond", "label": "Wide selection" },
+          { "value": "gift", "label": "Elegant packaging" },
+          { "value": "truck", "label": "Reliable delivery" },
+          { "value": "heart", "label": "Personal touch" }
+        ] },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Wide Selection" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Gifts for every wedding need" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "SG · Why Choose Us",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "diamond", "heading": "Wide Selection", "description": "Gifts for every wedding need" } },
+        { "type": "benefit", "settings": { "icon": "gift", "heading": "Elegant Packaging", "description": "Premium & wedding-ready" } },
+        { "type": "benefit", "settings": { "icon": "truck", "heading": "Reliable Delivery", "description": "On time, every time" } },
+        { "type": "benefit", "settings": { "icon": "heart", "heading": "Personal Touch", "description": "Customisation to make it special" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

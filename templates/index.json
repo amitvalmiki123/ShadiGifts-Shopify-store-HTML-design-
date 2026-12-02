@@ -1,32 +1,54 @@
 {
   "sections": {
-    "sg_homepage_reference": {
-      "type": "sg-homepage-reference",
+    "sg_home_hero": {
+      "type": "sg-home-hero",
+      "settings": {
+        "hero_image_alt": "An Indian couple surrounded by thoughtfully wrapped wedding gifts",
+        "hero_eyebrow": "Planning a wedding?",
+        "hero_heading_first": "Need Gifts",
+        "hero_heading_emphasis": "for",
+        "hero_heading_second": "Your Guests,",
+        "hero_heading_third": "Family & Friends?",
+        "hero_description": "Curated, premium and personalised gifts for every wedding celebration.",
+        "hero_cta_label": "Plan Your Gifts",
+        "hero_cta_link": "/pages/planner"
+      }
+    },
+    "sg_home_after_hero_banner": {
+      "type": "sg-home-after-hero-banner",
       "blocks": {
-        "promise_choose": {
-          "type": "promise",
+        "budget_under_1000": {
+          "type": "budget_range",
           "settings": {
-            "icon": "cursor",
-            "heading": "You Choose",
-            "description": "Explore and select from curated gifts"
+            "label": "Under ₹1,000",
+            "link": "/collections/all?filter.v.price.lte=1000"
           }
         },
-        "promise_pack": {
-          "type": "promise",
+        "budget_1000_2500": {
+          "type": "budget_range",
           "settings": {
-            "icon": "gift",
-            "heading": "We Pack",
-            "description": "Premium, ready-to-gift packaging"
+            "label": "₹1,000 – ₹2,500",
+            "link": "/collections/all?filter.v.price.gte=1000&filter.v.price.lte=2500"
           }
         },
-        "promise_deliver": {
-          "type": "promise",
+        "budget_over_2500": {
+          "type": "budget_range",
           "settings": {
-            "icon": "truck",
-            "heading": "We Deliver",
-            "description": "On time, anywhere you need"
+            "label": "Above ₹2,500",
+            "link": "/collections/all?filter.v.price.gte=2500"
           }
-        },
+        }
+      },
+      "block_order": [
+        "budget_under_1000",
+        "budget_1000_2500",
+        "budget_over_2500"
+      ],
+      "settings": {}
+    },
+    "sg_home_collections": {
+      "type": "sg-home-collections",
+      "blocks": {
         "occasion_haldi": {
           "type": "occasion",
           "settings": {
@@ -66,7 +88,23 @@
             "tag": "occasion-reception",
             "asset_name": "sg-home-reception.jpg"
           }
-        },
+        }
+      },
+      "block_order": [
+        "occasion_haldi",
+        "occasion_mehendi",
+        "occasion_sangeet",
+        "occasion_wedding",
+        "occasion_reception"
+      ],
+      "settings": {
+        "collections_heading": "Explore Our Gift Collection",
+        "collections_description": "Thoughtful gifts for every wedding function, occasion and budget."
+      }
+    },
+    "sg_home_why_choose": {
+      "type": "sg-home-why-choose",
+      "blocks": {
         "benefit_selection": {
           "type": "benefit",
           "settings": {
@@ -101,37 +139,22 @@
         }
       },
       "block_order": [
-        "promise_choose",
-        "promise_pack",
-        "promise_deliver",
-        "occasion_haldi",
-        "occasion_mehendi",
-        "occasion_sangeet",
-        "occasion_wedding",
-        "occasion_reception",
         "benefit_selection",
         "benefit_packaging",
         "benefit_delivery",
         "benefit_personal"
       ],
       "settings": {
-        "hero_image_alt": "An Indian couple surrounded by thoughtfully wrapped wedding gifts",
-        "hero_eyebrow": "Planning a wedding?",
-        "hero_heading_first": "Need Gifts",
-        "hero_heading_emphasis": "for",
-        "hero_heading_second": "Your Guests,",
-        "hero_heading_third": "Family & Friends?",
-        "hero_description": "Curated, premium and personalised gifts for every wedding celebration.",
-        "hero_cta_label": "Plan Your Gifts",
-        "hero_cta_link": "/pages/planner",
-        "whatsapp_number": "+919876543210",
-        "experience_image_alt": "An Indian family choosing wedding gifts with a gifting consultant",
-        "collections_heading": "Explore Our Gift Collections",
-        "collections_description": "Thoughtful gifts for every wedding function, occasion and budget.",
         "why_heading": "Why Choose ShaadiGifts",
+        "whatsapp_number": "+919876543210",
         "expert_label": "Talk to an Expert"
       }
     }
   },
-  "order": ["sg_homepage_reference"]
+  "order": [
+    "sg_home_hero",
+    "sg_home_after_hero_banner",
+    "sg_home_collections",
+    "sg_home_why_choose"
+  ]
 }

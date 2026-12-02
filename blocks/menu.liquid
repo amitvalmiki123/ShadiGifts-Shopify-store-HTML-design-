@@ -24,7 +24,7 @@
   endif
 %}
 
-{% if menu != blank or heading != blank %}
+{% if menu_links != blank %}
   {% render 'contrast-override',
     background_color: block_settings.background_color,
     text_color: block_settings.text_color,
@@ -80,16 +80,14 @@
 
       <nav
         class="details-content"
-        {% if heading == blank %}
-          aria-label="{{ menu.title | escape }}"
-        {% endif %}
+        aria-label="{{ heading | default: menu.title | escape }}"
       >
         {% if menu_links != blank %}
           <ul class="list-unstyled">
             {% for link in menu_links %}
               <li class="menu__item {{ block_settings.link_preset }}">
-                <a href="{{ link.url }}">
-                  {{ link.title }}{% if link.data_sharing_opt_out_icon %}{{ link.data_sharing_opt_out_icon }}{% endif %}
+                <a href="{{ link.url | escape }}">
+                  {{ link.title | escape }}{% if link.data_sharing_opt_out_icon %}{{ link.data_sharing_opt_out_icon }}{% endif %}
                 </a>
               </li>
             {% endfor %}
