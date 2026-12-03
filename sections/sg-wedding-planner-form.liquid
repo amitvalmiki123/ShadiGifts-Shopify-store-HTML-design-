@@ -1,5 +1,5 @@
 {%- liquid
-  assign sg_planner_hero_alt = section.settings.hero_alt | default: section.settings.hero_image.alt | default: 'A curated wedding gift hamper'
+  assign sg_planner_hero_alt = section.settings.hero_alt | default: section.settings.hero_image.alt | default: 'A gifting specialist helping a family choose thoughtful wedding gifts'
   assign sg_planner_collections_url = section.settings.collections_link | default: routes.collections_url
   assign sg_planner_wishlist_url = pages.wishlist.url | default: '/pages/wishlist'
 -%}
@@ -8,7 +8,7 @@
     {%- if section.settings.hero_image != blank -%}
       {{ section.settings.hero_image | image_url: width: 1200 | image_tag: class: 'sg-planner-page__hero-image', widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 800px) 44vw, 100vw', loading: 'eager', alt: sg_planner_hero_alt }}
     {%- else -%}
-      <img class="sg-planner-page__hero-image" src="{{ 'sg-planner-hero.jpg' | asset_url }}" alt="{{ sg_planner_hero_alt | escape }}" width="190" height="205" loading="eager">
+      <img class="sg-planner-page__hero-image" src="{{ 'sg-home-consultation.jpg' | asset_url }}" alt="{{ sg_planner_hero_alt | escape }}" width="1536" height="512" loading="eager">
     {%- endif -%}
     <div class="sg-shell-width sg-planner-page__hero-copy">
       <nav class="sg-planner-page__crumbs" aria-label="Breadcrumb">

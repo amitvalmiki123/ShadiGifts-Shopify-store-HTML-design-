@@ -7041,35 +7041,35 @@ body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section
   background: linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%);
 }
 
-/* Use the homepage's clean, light header on the four custom informational
+/* Use the homepage's clean, light header on the custom information and planning
    templates, while keeping the announcement strip hidden as it is on home. */
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .sg-native-announcement {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .sg-native-announcement {
   display: none !important;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .sg-native-header,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .header-section,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .header__row,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .header__columns {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .sg-native-header,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .header-section,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .header__row,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .header__columns {
   border-bottom-color: transparent;
   background: #fdf9f6;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .sg-native-header {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .sg-native-header {
   border-bottom: 0;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .header__row--top .header__columns {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .header__row--top .header__columns {
   min-height: 74px;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__copy strong {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__copy strong {
   color: #351d2a;
   font-size: clamp(1.35rem, 1.9vw, 1.72rem);
   letter-spacing: -.045em;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__tagline {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__tagline {
   color: #34242a;
   font-size: .67rem;
   font-weight: 500;
@@ -7077,7 +7077,7 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   text-transform: none;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .menu-list__link {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .menu-list__link {
   min-height: 42px;
   padding: 0 17px;
   border-radius: 999px;
@@ -7087,24 +7087,26 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   text-decoration: none;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .menu-list__link[aria-current='page'],
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .menu-list__link--active {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .menu-list__link[aria-current='page'],
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .menu-list__link--active {
   background: #f0e4dc;
   color: #351d2a;
 }
 
 body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__price,
 body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__wishlist,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__planner {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__planner,
+body:has(#MainContent .sg-planner-page) #header-component .sg-header-quick-links__price,
+body:has(#MainContent .sg-planner-page) #header-component .sg-header-quick-links__planner {
   display: none !important;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links {
   gap: 10px;
   margin-inline-start: 12px;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp {
   display: inline-flex;
   width: 44px;
   min-width: 44px;
@@ -7121,48 +7123,48 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   cursor: pointer;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
   width: 38px;
   height: 38px;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp:hover {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp:hover {
   opacity: .76;
 }
 
 @media screen and (max-width: 749px) {
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-group .header__row--top .header__columns {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .header__row--top .header__columns {
     min-height: 64px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__mark {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__mark {
     width: 38px;
     height: 29px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__copy strong {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__copy strong {
     font-size: 1.18rem;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-native-header-logo__tagline {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__tagline {
     font-size: .5rem;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp {
     width: 37px;
     min-width: 37px;
     height: 38px;
     min-height: 38px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
     width: 30px;
     height: 30px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links {
     gap: 0;
     margin-inline-start: 3px;
   }
@@ -7420,17 +7422,17 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
     line-height: 1.4;
   }
 
-  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page) h1 {
+  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page) h1 {
     font-size: clamp(1.8rem, 7vw, 2.25rem);
     line-height: 1.1;
   }
 
-  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page) h2 {
+  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page) h2 {
     font-size: clamp(1.35rem, 5.4vw, 1.72rem);
     line-height: 1.18;
   }
 
-  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page) h3 {
+  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page) h3 {
     font-size: clamp(1rem, 4.2vw, 1.18rem);
     line-height: 1.28;
   }
@@ -7733,5 +7735,527 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
 
   #header-component.sg-native-header .menu-list__trigger:has(> .menu-list__link--active) .menu-list__disclosure {
     color: #351d2a;
+  }
+}
+
+/* Wedding gifting planner refresh: an editorial hero and a calmer guided form. */
+#MainContent .sg-planner-page {
+  --sg-planner-ink: #382132;
+  --sg-planner-muted: #6f5c60;
+  --sg-planner-line: #eaded5;
+  --sg-planner-surface: #fffdfa;
+  background: #fbf7f3;
+}
+
+#MainContent .sg-planner-page__hero {
+  min-height: 0;
+  border-bottom: 1px solid rgba(128, 93, 89, .14);
+  background:
+    radial-gradient(ellipse at 5% 6%, rgba(245, 226, 184, .55) 0, transparent 31%),
+    linear-gradient(115deg, #fffaf6 0%, #f7eeea 58%, #f2e3df 100%);
+}
+
+#MainContent .sg-planner-page__hero-copy {
+  padding-block: 30px 26px;
+}
+
+#MainContent .sg-planner-page__crumbs {
+  gap: 9px;
+  margin-bottom: 20px;
+  color: #725f62;
+  font-size: .82rem;
+}
+
+#MainContent .sg-planner-page__crumbs a {
+  transition: color .18s ease;
+}
+
+#MainContent .sg-planner-page__crumbs a:hover {
+  color: var(--sg-maroon);
+}
+
+#MainContent .sg-planner-page__hero .sg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #806337;
+  font-size: .73rem;
+  letter-spacing: .2em;
+}
+
+#MainContent .sg-planner-page__hero .sg-eyebrow::before {
+  width: 24px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: currentColor;
+  content: '';
+}
+
+#MainContent .sg-planner-page__hero h1 {
+  max-width: 620px;
+  margin-bottom: 12px;
+  color: var(--sg-planner-ink);
+  font-size: clamp(2.15rem, 7vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.04;
+}
+
+#MainContent .sg-planner-page__hero-copy > p:last-child {
+  max-width: 39em;
+  color: var(--sg-planner-muted);
+  font-size: clamp(.98rem, 1.4vw, 1.1rem);
+  line-height: 1.65;
+}
+
+#MainContent .sg-planner-page__hero-image {
+  height: 190px;
+  object-position: center 48%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+}
+
+#MainContent .sg-planner-page__content {
+  width: min(calc(100% - 36px), 1000px);
+  padding-block: 34px 88px;
+}
+
+#MainContent .sg-planner-contact-form {
+  gap: 14px;
+}
+
+#MainContent .sg-planner-stepper {
+  z-index: 2;
+  max-width: 920px;
+  margin: -28px auto 0;
+  padding: 18px 20px 14px;
+  border: 1px solid rgba(128, 93, 89, .16);
+  border-radius: 20px;
+  background: #fffdfa;
+  box-shadow: 0 14px 36px rgba(63, 31, 48, .09);
+}
+
+#MainContent .sg-planner-stepper::before {
+  top: 40px;
+  height: 2px;
+  background: #eee3dc;
+}
+
+#MainContent .sg-planner-stepper::after {
+  position: absolute;
+  z-index: 0;
+  top: 40px;
+  left: 12%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #b8862b, #d7b96e);
+  content: '';
+  transition: width .25s ease;
+}
+
+#MainContent .sg-planner-stepper:has(li:nth-child(2).is-active)::after {
+  width: 25.333%;
+}
+
+#MainContent .sg-planner-stepper:has(li:nth-child(3).is-active)::after {
+  width: 50.666%;
+}
+
+#MainContent .sg-planner-stepper:has(li:nth-child(4).is-active)::after {
+  width: 76%;
+}
+
+#MainContent .sg-planner-stepper li {
+  gap: 8px;
+  color: #76666a;
+  font-size: .82rem;
+  font-weight: 550;
+}
+
+#MainContent .sg-planner-stepper__number {
+  width: 44px;
+  height: 44px;
+  border: 1.5px solid #e4d8cf;
+  background: #fffdfa;
+  color: #68575b;
+  font-size: .95rem;
+  transition: border-color .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+}
+
+#MainContent .sg-planner-stepper li.is-active {
+  color: var(--sg-planner-ink);
+}
+
+#MainContent .sg-planner-stepper li.is-active .sg-planner-stepper__number {
+  border-color: var(--sg-maroon);
+  background: var(--sg-maroon);
+  box-shadow: 0 0 0 5px rgba(122, 18, 48, .09);
+  color: #fff;
+}
+
+#MainContent .sg-planner-stepper li.is-complete .sg-planner-stepper__number {
+  border-color: #c7a75d;
+  background: #f8efd9;
+  color: #6d4d17;
+}
+
+#MainContent .sg-planner-page.is-enhanced .sg-planner-stepper li.is-complete .sg-planner-stepper__number {
+  font-size: 0;
+}
+
+#MainContent .sg-planner-page.is-enhanced .sg-planner-stepper li.is-complete .sg-planner-stepper__number::after {
+  content: '✓';
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+#MainContent .sg-planner-progress {
+  width: fit-content;
+  max-width: 100%;
+  margin: -4px auto 0;
+  padding: 5px 13px;
+  border: 1px solid #eee3dc;
+  border-radius: 999px;
+  background: #f7f0eb;
+  color: #654c54;
+  font-size: .77rem;
+  font-weight: 600;
+  letter-spacing: .015em;
+}
+
+#MainContent .sg-planner-form-card {
+  max-width: 920px;
+  padding: clamp(24px, 4.2vw, 46px);
+  border: 1px solid rgba(128, 93, 89, .17);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #fffefa 0%, #fffaf6 100%);
+  box-shadow: 0 18px 48px rgba(63, 31, 48, .075);
+}
+
+#MainContent .sg-planner-step .sg-form-section-intro {
+  margin-bottom: 26px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #f0e6df;
+}
+
+#MainContent .sg-planner-step .sg-form-section-intro h2 {
+  margin-bottom: 8px;
+  color: var(--sg-planner-ink);
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.16;
+}
+
+#MainContent .sg-planner-step .sg-form-section-intro h2::after {
+  display: block;
+  width: 42px;
+  height: 3px;
+  margin-top: 13px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #9b294c, #d4ad58);
+  content: '';
+}
+
+#MainContent .sg-planner-step .sg-form-section-intro p {
+  max-width: 48em;
+  color: var(--sg-planner-muted);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+#MainContent .sg-planner-page .sg-form-field {
+  gap: 8px;
+}
+
+#MainContent .sg-planner-page .sg-form-field label,
+#MainContent .sg-planner-page .sg-choice-group legend {
+  color: #392b31;
+  font-size: .88rem;
+  font-weight: 650;
+}
+
+#MainContent .sg-planner-page .sg-form-field input,
+#MainContent .sg-planner-page .sg-form-field select,
+#MainContent .sg-planner-page .sg-form-field textarea {
+  min-height: 52px;
+  padding: 12px 15px;
+  border-color: #e3d6cc;
+  border-radius: 12px;
+  background-color: #fff;
+  color: #382132;
+  box-shadow: 0 2px 7px rgba(63, 31, 48, .025);
+  transition: border-color .18s ease, box-shadow .18s ease, background-color .18s ease;
+}
+
+#MainContent .sg-planner-page .sg-form-field textarea {
+  min-height: 128px;
+}
+
+#MainContent .sg-planner-page .sg-form-field input:hover,
+#MainContent .sg-planner-page .sg-form-field select:hover,
+#MainContent .sg-planner-page .sg-form-field textarea:hover {
+  border-color: #cbb6a5;
+}
+
+#MainContent .sg-planner-page .sg-form-field input:focus,
+#MainContent .sg-planner-page .sg-form-field select:focus,
+#MainContent .sg-planner-page .sg-form-field textarea:focus {
+  border-color: #a3753a;
+  outline: 3px solid rgba(184, 134, 43, .14);
+  outline-offset: 1px;
+  box-shadow: 0 0 0 1px rgba(184, 134, 43, .12);
+}
+
+#MainContent .sg-planner-page .sg-choice-group legend {
+  margin-bottom: 12px;
+}
+
+#MainContent .sg-planner-page .sg-choice {
+  min-height: 52px;
+  padding: 11px 13px;
+  border-color: #eadfd7;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(63, 31, 48, .025);
+  transition: transform .18s ease, border-color .18s ease, background-color .18s ease, box-shadow .18s ease;
+}
+
+#MainContent .sg-planner-page .sg-choice:hover {
+  transform: translateY(-1px);
+  border-color: #b98656;
+  background: #fffaf4;
+  box-shadow: 0 5px 14px rgba(63, 31, 48, .06);
+}
+
+#MainContent .sg-planner-page .sg-choice:has(input:checked) {
+  border-color: #8e2442;
+  background: #fbf0f1;
+  box-shadow: inset 0 0 0 1px rgba(142, 36, 66, .12);
+  color: #411d2e;
+}
+
+#MainContent .sg-planner-page .sg-choice:focus-within {
+  outline: 3px solid rgba(184, 134, 43, .2);
+  outline-offset: 2px;
+}
+
+#MainContent .sg-planner-page .sg-choice input {
+  width: 19px;
+  height: 19px;
+  accent-color: var(--sg-maroon);
+}
+
+#MainContent .sg-planner-budget-note,
+#MainContent .sg-planner-wishlist {
+  border-radius: 15px;
+  background: #fcf5ed;
+}
+
+#MainContent .sg-planner-budget-note {
+  padding: 13px 16px;
+  border-style: solid;
+  border-color: #ead7b7;
+  color: #69564c;
+}
+
+#MainContent .sg-planner-wishlist {
+  padding: 20px;
+  border: 1px solid #ead7b7;
+}
+
+#MainContent .sg-planner-wishlist h3 {
+  font-size: 1.18rem;
+}
+
+#MainContent .sg-planner-form__navigation {
+  max-width: 920px;
+  margin-inline: auto;
+  gap: 10px;
+}
+
+#MainContent .sg-planner-form__navigation .sg-button {
+  min-height: 54px;
+  padding-inline: 22px;
+  border-radius: 999px;
+}
+
+#MainContent .sg-planner-form__navigation [data-sg-planner-save] {
+  margin-right: auto;
+}
+
+#MainContent .sg-planner-form__fallback .sg-button {
+  min-height: 56px;
+  border-radius: 999px;
+}
+
+#MainContent .sg-planner-success {
+  border-radius: 24px;
+  box-shadow: 0 18px 48px rgba(63, 31, 48, .075);
+}
+
+@media screen and (min-width: 800px) {
+  #MainContent .sg-planner-page__hero {
+    min-height: 410px;
+  }
+
+  #MainContent .sg-planner-page__hero-copy {
+    padding-block: clamp(56px, 6vw, 78px);
+  }
+
+  #MainContent .sg-planner-page__hero-image {
+    top: 28px;
+    right: max(24px, calc((100vw - 1560px) / 2));
+    bottom: 28px;
+    width: min(45%, 690px);
+    height: calc(100% - 56px);
+    border-radius: 24px;
+    box-shadow: 0 16px 44px rgba(63, 31, 48, .13);
+    object-position: center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  #MainContent .sg-planner-page__hero h1 {
+    max-width: min(560px, 54%);
+    font-size: clamp(2.5rem, 4.5vw, 4.15rem);
+  }
+
+  #MainContent .sg-planner-page__hero-copy > p:last-child {
+    max-width: min(37em, 50%);
+  }
+}
+
+@media screen and (min-width: 800px) and (max-width: 1099px) {
+  #MainContent .sg-planner-page__hero {
+    min-height: 390px;
+  }
+
+  #MainContent .sg-planner-page__hero-image {
+    right: 18px;
+    width: 41%;
+  }
+
+  #MainContent .sg-planner-page__hero h1 {
+    max-width: min(440px, 51%);
+  }
+}
+
+@media screen and (max-width: 749px) {
+  #MainContent .sg-planner-page__content {
+    width: min(calc(100% - 28px), 1000px);
+    padding-block: 26px 62px;
+  }
+
+  #MainContent .sg-planner-stepper {
+    margin-top: -20px;
+    padding: 13px 8px 11px;
+    border-radius: 16px;
+  }
+
+  #MainContent .sg-planner-stepper::before,
+  #MainContent .sg-planner-stepper::after {
+    top: 31px;
+  }
+
+  #MainContent .sg-planner-stepper li {
+    gap: 6px;
+    font-size: .67rem;
+    line-height: 1.2;
+  }
+
+  #MainContent .sg-planner-stepper__number {
+    width: 36px;
+    height: 36px;
+    font-size: .83rem;
+  }
+
+  #MainContent .sg-planner-stepper li.is-active .sg-planner-stepper__number {
+    box-shadow: 0 0 0 3px rgba(122, 18, 48, .09);
+  }
+
+  #MainContent .sg-planner-progress {
+    margin-top: 0;
+    padding: 4px 11px;
+    font-size: .74rem;
+  }
+
+  #MainContent .sg-planner-form-card {
+    padding: 22px 17px;
+    border-radius: 20px;
+  }
+
+  #MainContent .sg-planner-step .sg-form-section-intro {
+    margin-bottom: 21px;
+    padding-bottom: 17px;
+  }
+
+  #MainContent .sg-planner-page .sg-choice {
+    min-height: 50px;
+  }
+
+  #MainContent .sg-planner-wishlist {
+    padding: 16px;
+  }
+
+  #MainContent .sg-planner-form__navigation {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  #MainContent .sg-planner-form__navigation [data-sg-planner-save] {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    margin: 0;
+  }
+
+  #MainContent .sg-planner-form__navigation [data-sg-planner-previous] {
+    grid-column: 1;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  #MainContent .sg-planner-form__navigation [data-sg-planner-next],
+  #MainContent .sg-planner-form__navigation [data-sg-planner-submit] {
+    grid-column: 2;
+    grid-row: 1;
+    width: 100%;
+  }
+
+  #MainContent .sg-planner-form__navigation:has([data-sg-planner-previous][hidden]) [data-sg-planner-next] {
+    grid-column: 1 / -1;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  #MainContent .sg-planner-page__hero-copy {
+    padding-block: 26px 22px;
+  }
+
+  #MainContent .sg-planner-page__hero-image {
+    height: 175px;
+  }
+
+  #MainContent .sg-planner-page__crumbs {
+    margin-bottom: 16px;
+    font-size: .76rem;
+  }
+
+  #MainContent .sg-planner-page__hero h1 {
+    font-size: clamp(2rem, 9vw, 2.55rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #MainContent .sg-planner-stepper::after,
+  #MainContent .sg-planner-stepper__number,
+  #MainContent .sg-planner-page .sg-choice,
+  #MainContent .sg-planner-page .sg-form-field input,
+  #MainContent .sg-planner-page .sg-form-field select,
+  #MainContent .sg-planner-page .sg-form-field textarea {
+    transition-duration: .01ms;
   }
 }
