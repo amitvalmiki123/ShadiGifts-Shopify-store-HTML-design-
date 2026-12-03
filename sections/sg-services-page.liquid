@@ -1,12 +1,12 @@
 {%- liquid
-  assign sg_services_image_alt = section.settings.image_alt | default: section.settings.image.alt | default: ''
+  assign sg_services_image_alt = section.settings.image_alt | default: section.settings.image.alt | default: 'An ivory wedding gift box finished with a champagne-gold ribbon'
 -%}
 <section class="sg-services-page" id="sg-services-page-{{ section.id }}" {{ section.shopify_attributes }}>
   <header class="sg-services-page__hero">
     {%- if section.settings.image != blank -%}
       {{ section.settings.image | image_url: width: 1500 | image_tag: class: 'sg-services-page__hero-image', widths: '500, 750, 1000, 1250, 1500', sizes: '(min-width: 800px) 44vw, 100vw', loading: 'eager', alt: sg_services_image_alt }}
     {%- else -%}
-      <img class="sg-services-page__hero-image" src="{{ 'sg-services-hero.jpg' | asset_url }}" alt="" width="337" height="178" loading="eager">
+      <img class="sg-services-page__hero-image" src="{{ 'sg-services-hero-modern.jpg' | asset_url }}" alt="{{ sg_services_image_alt | escape }}" width="1376" height="768" loading="eager">
     {%- endif -%}
     <div class="sg-shell-width sg-services-page__hero-copy">
       <nav class="sg-services-page__crumbs" aria-label="Breadcrumb">

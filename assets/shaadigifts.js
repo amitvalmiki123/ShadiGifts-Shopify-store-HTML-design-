@@ -383,6 +383,10 @@
     if (!items.length) {
       const empty = document.createElement('div');
       empty.className = 'sg-wishlist-empty';
+      const icon = document.createElement('span');
+      icon.className = 'sg-wishlist-empty__icon';
+      icon.setAttribute('aria-hidden', 'true');
+      icon.textContent = '♡';
       const heading = document.createElement('h2');
       heading.textContent = 'Your wishlist is empty';
       const message = document.createElement('p');
@@ -391,7 +395,7 @@
       link.className = 'sg-button sg-button--primary';
       link.href = safeSameOriginUrl(list.getAttribute('data-collections-url')) || '/collections';
       link.textContent = 'Explore Collections';
-      empty.append(heading, message, link);
+      empty.append(icon, heading, message, link);
       list.append(empty);
     } else {
       items.forEach((item, index) => list.append(createWishlistItem(item, index)));

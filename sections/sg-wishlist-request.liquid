@@ -1,5 +1,5 @@
 {%- liquid
-  assign sg_wishlist_hero_alt = section.settings.hero_alt | default: section.settings.hero_image.alt | default: 'A wedding gift wrapped with a soft pink bow'
+  assign sg_wishlist_hero_alt = section.settings.hero_alt | default: section.settings.hero_image.alt | default: 'A blush-pink wedding gift tied with a satin bow and flowers'
   assign sg_wishlist_collections_url = section.settings.continue_link | default: routes.collections_url
 -%}
 <section class="sg-wishlist-page" id="sg-wishlist-page-{{ section.id }}" data-sg-wishlist-page {{ section.shopify_attributes }}>
@@ -7,12 +7,13 @@
     {%- if section.settings.hero_image != blank -%}
       {{ section.settings.hero_image | image_url: width: 1200 | image_tag: class: 'sg-wishlist-page__hero-image', widths: '400, 600, 800, 1000, 1200', sizes: '(min-width: 800px) 44vw, 100vw', loading: 'eager', alt: sg_wishlist_hero_alt }}
     {%- else -%}
-      <img class="sg-wishlist-page__hero-image" src="{{ 'sg-wishlist-hero.jpg' | asset_url }}" alt="{{ sg_wishlist_hero_alt | escape }}" width="195" height="133" loading="eager">
+      <img class="sg-wishlist-page__hero-image" src="{{ 'sg-wishlist-hero-modern.jpg' | asset_url }}" alt="{{ sg_wishlist_hero_alt | escape }}" width="1376" height="768" loading="eager">
     {%- endif -%}
     <div class="sg-shell-width sg-wishlist-page__hero-copy">
       <nav class="sg-wishlist-page__crumbs" aria-label="Breadcrumb">
         <a href="{{ routes.root_url }}">Home</a><span aria-hidden="true">›</span><span aria-current="page">Wishlist</span>
       </nav>
+      {%- if section.settings.eyebrow != blank -%}<p class="sg-eyebrow">{{ section.settings.eyebrow | escape }}</p>{%- endif -%}
       <h1>{{ section.settings.heading | escape }} <span aria-hidden="true">♡</span></h1>
       {%- if section.settings.description != blank -%}<p>{{ section.settings.description | escape }}</p>{%- endif -%}
     </div>

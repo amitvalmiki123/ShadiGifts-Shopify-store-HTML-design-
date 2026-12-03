@@ -7041,35 +7041,35 @@ body.template-index #MainContent > .shopify-section:is(.sg-home-occasion-section
   background: linear-gradient(180deg, #f7eeea 0%, #fdf9f6 100%);
 }
 
-/* Use the homepage's clean, light header on the custom information and planning
-   templates, while keeping the announcement strip hidden as it is on home. */
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .sg-native-announcement {
+/* Use the homepage's clean, light header on custom content and planning pages,
+   while keeping the announcement strip hidden as it is on home. */
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-group .sg-native-announcement {
   display: none !important;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .sg-native-header,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .header-section,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .header__row,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .header__columns {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-group .sg-native-header,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-group .header-section,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .header__row,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .header__columns {
   border-bottom-color: transparent;
   background: #fdf9f6;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .sg-native-header {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-group .sg-native-header {
   border-bottom: 0;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .header__row--top .header__columns {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-group .header__row--top .header__columns {
   min-height: 74px;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__copy strong {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-native-header-logo__copy strong {
   color: #351d2a;
   font-size: clamp(1.35rem, 1.9vw, 1.72rem);
   letter-spacing: -.045em;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__tagline {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-native-header-logo__tagline {
   color: #34242a;
   font-size: .67rem;
   font-weight: 500;
@@ -7077,7 +7077,7 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   text-transform: none;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .menu-list__link {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .menu-list__link {
   min-height: 42px;
   padding: 0 17px;
   border-radius: 999px;
@@ -7087,8 +7087,8 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   text-decoration: none;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .menu-list__link[aria-current='page'],
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .menu-list__link--active {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .menu-list__link[aria-current='page'],
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .menu-list__link--active {
   background: #f0e4dc;
   color: #351d2a;
 }
@@ -7097,16 +7097,18 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
 body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__wishlist,
 body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page)) #header-component .sg-header-quick-links__planner,
 body:has(#MainContent .sg-planner-page) #header-component .sg-header-quick-links__price,
-body:has(#MainContent .sg-planner-page) #header-component .sg-header-quick-links__planner {
+body:has(#MainContent .sg-planner-page) #header-component .sg-header-quick-links__planner,
+body:has(#MainContent :is(.sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__price,
+body:has(#MainContent .sg-wishlist-page) #header-component .sg-header-quick-links__wishlist {
   display: none !important;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links {
   gap: 10px;
   margin-inline-start: 12px;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__whatsapp {
   display: inline-flex;
   width: 44px;
   min-width: 44px;
@@ -7123,48 +7125,48 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   cursor: pointer;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
   width: 38px;
   height: 38px;
 }
 
-body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp:hover {
+body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__whatsapp:hover {
   opacity: .76;
 }
 
 @media screen and (max-width: 749px) {
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-group .header__row--top .header__columns {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-group .header__row--top .header__columns {
     min-height: 64px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__mark {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-native-header-logo__mark {
     width: 38px;
     height: 29px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__copy strong {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-native-header-logo__copy strong {
     font-size: 1.18rem;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-native-header-logo__tagline {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-native-header-logo__tagline {
     font-size: .5rem;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__whatsapp {
     width: 37px;
     min-width: 37px;
     height: 38px;
     min-height: 38px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon,
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links__whatsapp .sg-header-quick-links__icon svg {
     width: 30px;
     height: 30px;
   }
 
-  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page)) #header-component .sg-header-quick-links {
+  body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page)) #header-component .sg-header-quick-links {
     gap: 0;
     margin-inline-start: 3px;
   }
@@ -7422,17 +7424,17 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
     line-height: 1.4;
   }
 
-  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page) h1 {
+  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page) h1 {
     font-size: clamp(1.8rem, 7vw, 2.25rem);
     line-height: 1.1;
   }
 
-  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page) h2 {
+  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page) h2 {
     font-size: clamp(1.35rem, 5.4vw, 1.72rem);
     line-height: 1.18;
   }
 
-  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page) h3 {
+  #MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-collections-page, .sg-planner-page, .sg-services-page, .sg-wishlist-page) h3 {
     font-size: clamp(1rem, 4.2vw, 1.18rem);
     line-height: 1.28;
   }
@@ -8256,6 +8258,624 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   #MainContent .sg-planner-page .sg-form-field input,
   #MainContent .sg-planner-page .sg-form-field select,
   #MainContent .sg-planner-page .sg-form-field textarea {
+    transition-duration: .01ms;
+  }
+}
+
+/* Services and wishlist templates share the refreshed planner's editorial look. */
+#MainContent :is(.sg-services-page, .sg-wishlist-page) {
+  --sg-content-ink: #382132;
+  --sg-content-muted: #6f5c60;
+  --sg-content-line: #eaded5;
+  --sg-content-surface: #fffdfa;
+  background: #fbf7f3;
+  color: var(--sg-content-ink);
+}
+
+#MainContent :is(.sg-services-page__hero, .sg-wishlist-page__hero) {
+  min-height: 0;
+  border-bottom: 1px solid rgba(128, 93, 89, .14);
+  background:
+    radial-gradient(ellipse at 5% 6%, rgba(245, 226, 184, .55) 0, transparent 31%),
+    linear-gradient(115deg, #fffaf6 0%, #f7eeea 58%, #f2e3df 100%);
+}
+
+#MainContent :is(.sg-services-page__hero-copy, .sg-wishlist-page__hero-copy) {
+  width: min(calc(100% - 36px), var(--sg-content-width));
+  margin-inline: auto;
+  padding-block: 30px 26px;
+}
+
+#MainContent :is(.sg-services-page__crumbs, .sg-wishlist-page__crumbs) {
+  gap: 9px;
+  margin-bottom: 20px;
+  color: #725f62;
+  font-size: .82rem;
+}
+
+#MainContent :is(.sg-services-page__crumbs, .sg-wishlist-page__crumbs) a {
+  transition: color .18s ease;
+}
+
+#MainContent :is(.sg-services-page__crumbs, .sg-wishlist-page__crumbs) a:hover {
+  color: var(--sg-maroon);
+}
+
+#MainContent :is(.sg-services-page__hero, .sg-wishlist-page__hero) .sg-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: #806337;
+  font-size: .73rem;
+  letter-spacing: .2em;
+}
+
+#MainContent :is(.sg-services-page__hero, .sg-wishlist-page__hero) .sg-eyebrow::before {
+  width: 24px;
+  height: 1px;
+  flex: 0 0 auto;
+  background: currentColor;
+  content: '';
+}
+
+#MainContent :is(.sg-services-page__hero h1, .sg-wishlist-page__hero h1) {
+  max-width: 620px;
+  margin: 0 0 12px;
+  color: var(--sg-content-ink);
+  font-size: clamp(2.15rem, 7vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -.04em;
+  line-height: 1.04;
+}
+
+#MainContent .sg-wishlist-page__hero h1 span {
+  color: #a47a37;
+  font-weight: 400;
+}
+
+#MainContent :is(.sg-services-page__hero-copy, .sg-wishlist-page__hero-copy) > p:last-child {
+  max-width: 39em;
+  margin: 0;
+  color: var(--sg-content-muted);
+  font-size: clamp(.98rem, 1.4vw, 1.1rem);
+  line-height: 1.65;
+}
+
+#MainContent :is(.sg-services-page__hero-image, .sg-wishlist-page__hero-image) {
+  height: 190px;
+  object-position: center;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 20%);
+}
+
+/* Services: clear, consistent cards and a confident planner call to action. */
+#MainContent .sg-services-page__content {
+  width: min(calc(100% - 48px), 1280px);
+  padding-block: clamp(48px, 6vw, 76px) 76px;
+}
+
+#MainContent .sg-services-page__grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(14px, 2vw, 22px);
+}
+
+#MainContent .sg-services-page__card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  min-height: 238px;
+  padding: clamp(25px, 3vw, 36px) 24px;
+  border: 1px solid #ebded5;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fffefa 0%, #fff8f4 100%);
+  box-shadow: 0 10px 28px rgba(63, 31, 48, .055);
+  text-align: center;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+#MainContent .sg-services-page__card::before {
+  position: absolute;
+  top: 0;
+  right: 24px;
+  left: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 134, 43, .42), transparent);
+  content: '';
+}
+
+#MainContent .sg-services-page__icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin: 0 auto 15px;
+  padding: 13px;
+  border: 1px solid rgba(184, 134, 43, .25);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fbf1de, #f7e8d6);
+  color: #a87c35;
+}
+
+#MainContent .sg-services-page__card h2 {
+  margin: 0 0 9px;
+  color: var(--sg-content-ink);
+  font-size: clamp(1.22rem, 1.8vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: -.015em;
+  line-height: 1.25;
+}
+
+#MainContent .sg-services-page__card p {
+  max-width: 29em;
+  color: var(--sg-content-muted);
+  font-size: .94rem;
+  line-height: 1.65;
+}
+
+#MainContent .sg-services-page__cta {
+  min-height: 250px;
+  gap: 20px;
+  margin-top: clamp(36px, 5vw, 58px);
+  padding: clamp(36px, 5vw, 58px) 26px;
+  border: 1px solid rgba(227, 194, 122, .34);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 95% 100%, rgba(227, 194, 122, .17), transparent 36%),
+    linear-gradient(125deg, #7a1230, #5b0c23);
+  box-shadow: 0 18px 40px rgba(91, 12, 35, .13);
+}
+
+#MainContent .sg-services-page__cta h2 {
+  max-width: 24em;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+#MainContent .sg-services-page__cta .sg-button {
+  min-height: 54px;
+  padding-inline: 24px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px rgba(35, 8, 20, .16);
+}
+
+#MainContent .sg-services-page__flourish {
+  right: 16px;
+  bottom: -42px;
+  width: min(38vw, 220px);
+  opacity: .26;
+}
+
+/* Wishlist: polished empty, selected, summary and request states. */
+#MainContent .sg-wishlist-page__content {
+  padding-block: clamp(48px, 6vw, 72px) 82px;
+}
+
+#MainContent .sg-wishlist-page__content > .sg-shell-width {
+  width: min(calc(100% - 48px), 1120px);
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-list {
+  gap: 16px;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-empty {
+  width: min(100%, 900px);
+  justify-self: center;
+  gap: 13px;
+  padding: clamp(30px, 5vw, 54px) 24px;
+  border: 1px solid #eadbd1;
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(248, 232, 228, .72), transparent 58%),
+    linear-gradient(180deg, #fffefa 0%, #fffaf6 100%);
+  box-shadow: 0 16px 42px rgba(63, 31, 48, .07);
+}
+
+#MainContent .sg-wishlist-empty__icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 2px;
+  border: 1px solid rgba(184, 134, 43, .28);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fbf1de, #f7e8d6);
+  color: var(--sg-maroon);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-empty h2 {
+  color: var(--sg-content-ink);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-empty p {
+  max-width: 42em;
+  margin: 0 0 5px;
+  color: var(--sg-content-muted);
+  font-size: .96rem;
+  line-height: 1.65;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-empty .sg-button {
+  min-height: 52px;
+  padding-inline: 24px;
+  border-radius: 999px;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item {
+  grid-template-columns: 112px minmax(0, 1fr) minmax(220px, 290px) 42px;
+  gap: 18px;
+  min-height: 150px;
+  padding: 17px;
+  border-color: #e9ddd4;
+  border-radius: 20px;
+  background: linear-gradient(180deg, #fffefa 0%, #fff 100%);
+  box-shadow: 0 8px 24px rgba(63, 31, 48, .055);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item:hover {
+  transform: translateY(-2px);
+  border-color: #d7c2a6;
+  box-shadow: 0 14px 30px rgba(63, 31, 48, .09);
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__media {
+  width: 112px;
+  border: 1px solid rgba(184, 134, 43, .15);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #fbf1de, #f4e1d5);
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__title {
+  color: var(--sg-content-ink);
+  font-size: clamp(1.18rem, 1.7vw, 1.42rem);
+  font-weight: 600;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__meta {
+  color: #78676b;
+  font-size: .86rem;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__label {
+  color: #55434a;
+  font-size: .78rem;
+  font-weight: 650;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__quantity-stepper {
+  min-height: 46px;
+  border-color: #e3d6cc;
+  border-radius: 12px;
+  background: #fff;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__quantity-step {
+  height: 44px;
+  color: var(--sg-maroon);
+  cursor: pointer;
+  transition: background-color .18s ease;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__note input {
+  min-height: 46px;
+  border-color: #e3d6cc;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 2px 7px rgba(63, 31, 48, .025);
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__remove {
+  border-radius: 50%;
+  color: #8a3850;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+#MainContent .sg-wishlist-page .sg-wishlist-item__remove:hover {
+  background: #f9e8e9;
+  color: #6b1834;
+}
+
+#MainContent .sg-wishlist-summary {
+  grid-template-columns: 58px minmax(0, 1fr) auto;
+  gap: 8px 18px;
+  margin-top: 18px;
+  padding: 22px 25px;
+  border-color: #e8d6ba;
+  border-radius: 20px;
+  background: linear-gradient(125deg, #fffaf1, #f8eddd);
+  box-shadow: 0 10px 26px rgba(63, 31, 48, .055);
+}
+
+#MainContent .sg-wishlist-summary__icon {
+  width: 54px;
+  height: 54px;
+  color: #a87c35;
+}
+
+#MainContent .sg-wishlist-summary__copy h2 {
+  color: var(--sg-content-ink);
+  font-size: clamp(1.25rem, 2.3vw, 1.55rem);
+  font-weight: 600;
+}
+
+#MainContent .sg-wishlist-summary__copy p {
+  color: var(--sg-content-muted);
+  font-size: .88rem;
+  line-height: 1.55;
+}
+
+#MainContent .sg-wishlist-summary__totals {
+  color: #5a454d;
+  font-size: .9rem;
+}
+
+#MainContent .sg-wishlist-summary__totals strong {
+  color: var(--sg-maroon);
+}
+
+#MainContent .sg-wishlist-actions {
+  gap: 12px;
+  margin-top: 16px;
+}
+
+#MainContent .sg-wishlist-actions .sg-button {
+  min-height: 54px;
+  border-radius: 999px;
+  font-size: .98rem;
+}
+
+#MainContent .sg-wishlist-actions .sg-button--outline {
+  border-color: #d7c4b5;
+  background: #fffdfa;
+}
+
+#MainContent .sg-wishlist-contact-form .sg-quote-dialog {
+  border-color: #eaded5;
+  border-radius: 26px;
+  background: #fffdfa;
+}
+
+#MainContent .sg-wishlist-contact-form .sg-quote-dialog__header {
+  padding: 27px 30px 20px;
+  background: linear-gradient(120deg, #fff8f0, #f8eae5);
+}
+
+#MainContent .sg-wishlist-contact-form .sg-quote-dialog__body {
+  padding: 24px 30px 30px;
+}
+
+#MainContent .sg-wishlist-contact-form .sg-form-field input,
+#MainContent .sg-wishlist-contact-form .sg-form-field select,
+#MainContent .sg-wishlist-contact-form .sg-form-field textarea {
+  border-color: #e3d6cc;
+  border-radius: 12px;
+}
+
+#MainContent .sg-wishlist-contact-form .sg-quote-dialog__submit {
+  min-height: 54px;
+  border-radius: 999px;
+}
+
+@media screen and (min-width: 620px) {
+  #MainContent .sg-services-page__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 800px) {
+  #MainContent :is(.sg-services-page__hero, .sg-wishlist-page__hero) {
+    display: block;
+    min-height: 410px;
+  }
+
+  #MainContent :is(.sg-services-page__hero-copy, .sg-wishlist-page__hero-copy) {
+    padding-block: clamp(56px, 6vw, 78px);
+  }
+
+  #MainContent :is(.sg-services-page__hero-image, .sg-wishlist-page__hero-image) {
+    top: 28px;
+    right: max(24px, calc((100vw - 1560px) / 2));
+    bottom: 28px;
+    width: min(45%, 690px);
+    height: calc(100% - 56px);
+    border-radius: 24px;
+    box-shadow: 0 16px 44px rgba(63, 31, 48, .13);
+    object-position: right center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  #MainContent :is(.sg-services-page__hero h1, .sg-wishlist-page__hero h1) {
+    max-width: min(560px, 54%);
+    font-size: clamp(2.5rem, 4.5vw, 4.15rem);
+  }
+
+  #MainContent :is(.sg-services-page__hero-copy, .sg-wishlist-page__hero-copy) > p:last-child {
+    max-width: min(37em, 50%);
+  }
+}
+
+@media screen and (min-width: 800px) and (max-width: 1099px) {
+  #MainContent :is(.sg-services-page__hero, .sg-wishlist-page__hero) {
+    min-height: 390px;
+  }
+
+  #MainContent :is(.sg-services-page__hero-image, .sg-wishlist-page__hero-image) {
+    right: 18px;
+    width: 41%;
+  }
+
+  #MainContent :is(.sg-services-page__hero h1, .sg-wishlist-page__hero h1) {
+    max-width: min(440px, 51%);
+  }
+}
+
+@media screen and (min-width: 960px) {
+  #MainContent .sg-services-page__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 899px) {
+  #MainContent .sg-wishlist-page .sg-wishlist-item {
+    grid-template-columns: 82px minmax(0, 1fr) 38px;
+    align-items: start;
+    gap: 13px;
+    padding: 14px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__media {
+    width: 82px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__details {
+    padding-top: 4px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__controls {
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(145px, .55fr) minmax(0, 1fr);
+    align-items: end;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__remove {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  #MainContent .sg-services-page__content {
+    width: min(calc(100% - 30px), 1280px);
+    padding-block: 42px 60px;
+  }
+
+  #MainContent .sg-wishlist-page__content > .sg-shell-width {
+    width: min(calc(100% - 30px), 1120px);
+  }
+
+  #MainContent :is(.sg-services-page__hero-copy, .sg-wishlist-page__hero-copy) {
+    padding-block: 28px 23px;
+  }
+
+  #MainContent .sg-services-page__card {
+    min-height: 210px;
+  }
+
+  #MainContent .sg-wishlist-page__content {
+    padding-block: 38px 58px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item {
+    grid-template-columns: 68px minmax(0, 1fr) 34px;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__media {
+    width: 68px;
+    border-radius: 12px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__title {
+    font-size: 1.08rem;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__meta {
+    font-size: .76rem;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-item__remove {
+    grid-column: 3;
+  }
+
+  #MainContent .sg-wishlist-summary {
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 8px 13px;
+    padding: 17px 15px;
+  }
+
+  #MainContent .sg-wishlist-summary__icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  #MainContent .sg-wishlist-summary__totals {
+    grid-column: 1 / -1;
+    flex-wrap: wrap;
+    gap: 7px;
+    padding-top: 4px;
+    white-space: normal;
+  }
+
+  #MainContent .sg-wishlist-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #MainContent .sg-wishlist-contact-form .sg-quote-dialog__header,
+  #MainContent .sg-wishlist-contact-form .sg-quote-dialog__body {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+}
+
+@media screen and (max-width: 560px) {
+  #MainContent :is(.sg-services-page__hero-image, .sg-wishlist-page__hero-image) {
+    height: 175px;
+  }
+
+  #MainContent :is(.sg-services-page__crumbs, .sg-wishlist-page__crumbs) {
+    margin-bottom: 16px;
+    font-size: .76rem;
+  }
+
+  #MainContent :is(.sg-services-page__hero h1, .sg-wishlist-page__hero h1) {
+    font-size: clamp(2rem, 9vw, 2.55rem);
+  }
+
+  #MainContent .sg-services-page__cta {
+    min-height: 225px;
+    padding: 34px 18px;
+    border-radius: 21px;
+  }
+
+  #MainContent .sg-services-page__cta .sg-button {
+    width: min(100%, 330px);
+    justify-content: center;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-empty {
+    padding: 32px 19px;
+    border-radius: 21px;
+  }
+
+  #MainContent .sg-wishlist-page .sg-wishlist-empty .sg-button {
+    width: min(100%, 300px);
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #MainContent .sg-services-page__card,
+  #MainContent .sg-wishlist-page .sg-wishlist-item,
+  #MainContent .sg-wishlist-page .sg-wishlist-item__quantity-step,
+  #MainContent .sg-wishlist-page .sg-wishlist-page__crumbs a,
+  #MainContent .sg-wishlist-page .sg-wishlist-item__remove {
     transition-duration: .01ms;
   }
 }
