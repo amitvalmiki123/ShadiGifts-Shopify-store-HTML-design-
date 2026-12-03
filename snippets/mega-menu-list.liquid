@@ -25,6 +25,26 @@
   assign links_before_wrap = 10
   assign max_menu_columns = grid_columns_count | default: 6
   assign max_menu_columns_tablet = grid_columns_count_tablet | default: 4
+  assign sg_mega_parent_handle = parent_link.title | handleize
+  assign sg_mega_fallback_collection = blank
+  assign sg_mega_collection_count = parent_link.links.size
+
+  if menu_content_type == 'collection_images' and sg_mega_parent_handle == 'gift-collections' and parent_link.links.size < 5
+    assign sg_has_return_gifts_link = false
+    for sg_menu_child in parent_link.links
+      if sg_menu_child.handle == 'return-gifts'
+        assign sg_has_return_gifts_link = true
+      endif
+    endfor
+
+    unless sg_has_return_gifts_link
+      assign sg_mega_fallback_collection = collections['return-gifts']
+    endunless
+
+    if sg_mega_fallback_collection != blank
+      assign sg_mega_collection_count = sg_mega_collection_count | plus: 1
+    endif
+  endif
 
   ##
   # We only eager load heavy elements of the page when rendering this template
@@ -180,6 +200,20 @@
       endif
     %}
   {% endfor %}
+
+  {% if sg_mega_fallback_collection != blank %}
+    {% assign sg_mega_fallback_image = sg_mega_fallback_collection.featured_image | default: sg_mega_fallback_collection.image %}
+    <li class="mega-menu__column mega-menu__column--wide-collection-image sg-mega-menu__fallback-collection">
+      <div>
+        <a href="{{ sg_mega_fallback_collection.url }}" class="mega-menu__link">
+          {% if sg_mega_fallback_image != blank %}
+            {{ sg_mega_fallback_image | image_url: width: 800 | image_tag: loading: 'lazy', class: 'mega-menu__link-image', sizes: 'auto, 400px', alt: sg_mega_fallback_collection.title }}
+          {% endif %}
+          <span class="wrap-text">{{ sg_mega_fallback_collection.title | escape }}</span>
+        </a>
+      </div>
+    </li>
+  {% endif %}
 </ul>
 
 {% liquid
@@ -248,7 +282,10 @@
 
 {% style %}
   [data-menu-grid-id="{{ id }}"] {
-    {% if menu_content_type == 'collection_images' and parent_link.links.size < 5 %}
+    {% if sg_mega_fallback_collection != blank %}
+      --menu-columns-desktop: {{ sg_mega_collection_count | times: 2 }};
+      --menu-columns-tablet: {{ grid_columns_count_tablet }};
+    {% elsif menu_content_type == 'collection_images' and parent_link.links.size < 5 %}
       --menu-columns-desktop: {{ grid_columns_count_collection_images }};
       --menu-columns-tablet: {{ grid_columns_count_tablet }};
     {% else %}
@@ -258,7 +295,10 @@
   }
 
   [data-menu-list-id="{{ id }}"] {
-    {% if menu_content_type == 'collection_images' and parent_link.links.size < 5 %}
+    {% if sg_mega_fallback_collection != blank %}
+      --menu-columns-desktop: {{ sg_mega_collection_count | times: 2 }};
+      --menu-columns-tablet: {{ max_menu_columns_tablet }};
+    {% elsif menu_content_type == 'collection_images' and parent_link.links.size < 5 %}
       --menu-columns-desktop: {{ grid_columns_count_collection_images }};
       --menu-columns-tablet: {{ max_menu_columns_tablet }};
     {% else %}

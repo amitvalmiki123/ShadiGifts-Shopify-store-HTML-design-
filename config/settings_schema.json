@@ -106,7 +106,7 @@
       {
         "type": "font_picker",
         "id": "type_heading_font",
-        "default": "playfair_display_n7",
+        "default": "cormorant_garamond_n6",
         "label": "t:options.heading"
       },
       {
