@@ -1,5 +1,9 @@
 {%- liquid
   assign sg_collections_hero_alt = section.settings.hero_alt | default: section.settings.hero_image.alt | default: 'Wedding gifts arranged for a celebration'
+  assign sg_landing_collections = section.settings.collections
+  if sg_landing_collections == blank
+    assign sg_landing_collections = collections
+  endif
   assign sg_wishlist_url = pages.wishlist.url | default: '/pages/wishlist'
   assign sg_planner_url = section.settings.cta_link | default: '/pages/planner'
 -%}
@@ -45,7 +49,7 @@
             <label for="SGCollectionFilter-{{ section.id }}">{{ section.settings.collection_filter_label | escape }}</label>
             <select id="SGCollectionFilter-{{ section.id }}" data-sg-filter-collection>
               <option value="">{{ section.settings.all_collections_label | escape }}</option>
-              {%- for collection in section.settings.collections limit: 12 -%}
+              {%- for collection in sg_landing_collections limit: 12 -%}
                 {%- if collection != blank -%}<option value="{{ collection.handle | escape }}">{{ collection.title | escape }}</option>{%- endif -%}
               {%- endfor -%}
             </select>
@@ -83,7 +87,7 @@
             <select id="SGProductTypeFilter-{{ section.id }}" data-sg-filter-type>
               <option value="">{{ section.settings.all_types_label | escape }}</option>
               {%- assign sg_seen_product_types = ',' -%}
-              {%- for collection in section.settings.collections limit: 12 -%}
+              {%- for collection in sg_landing_collections limit: 12 -%}
                 {%- if collection != blank -%}
                   {%- for product in collection.products limit: section.settings.products_per_collection -%}
                     {%- assign sg_product_type = product.type | strip -%}
@@ -123,7 +127,7 @@
           {%- if section.settings.grid_description != blank -%}<p class="sg-section-heading__description">{{ section.settings.grid_description | escape }}</p>{%- endif -%}
         </header>
         <div class="sg-collections-page__grid">
-          {%- for collection in section.settings.collections limit: 12 -%}
+          {%- for collection in sg_landing_collections limit: 12 -%}
             {%- if collection != blank -%}
               {%- liquid
                 assign sg_collection_card_image = collection.featured_image | default: collection.image
@@ -156,7 +160,7 @@
 
       <div class="sg-collections-page__products" data-sg-collections-products hidden>
         <div class="sg-collections-page__product-grid" data-sg-collections-product-grid>
-          {%- for collection in section.settings.collections limit: 12 -%}
+          {%- for collection in sg_landing_collections limit: 12 -%}
             {%- if collection != blank -%}
               {%- for product in collection.products limit: section.settings.products_per_collection -%}
                 {%- liquid
@@ -288,7 +292,7 @@
     { "type": "text", "id": "grid_eyebrow", "label": "Category grid eyebrow", "default": "Thoughtfully grouped" },
     { "type": "text", "id": "grid_heading", "label": "Category grid heading", "default": "Find Gifts for Every Celebration" },
     { "type": "textarea", "id": "grid_description", "label": "Category grid description", "default": "Browse by gifting moment, then open a collection to explore its products and refine your selection." },
-    { "type": "text", "id": "no_collections_message", "label": "Empty collection list message", "default": "Select the wedding-gift collections to feature in the theme editor. Products and collections must be published to the Online Store." },
+    { "type": "text", "id": "no_collections_message", "label": "No published collections message", "default": "No published collections are available yet. Publish collections to the Online Store to feature them here." },
     { "type": "text", "id": "price_prefix", "label": "Product price prefix", "default": "Starting from" },
     { "type": "text", "id": "price_range_suffix", "label": "Price range suffix", "default": "+" },
     { "type": "text", "id": "view_product_label", "label": "Product link label", "default": "View Details" },
