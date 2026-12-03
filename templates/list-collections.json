@@ -3,18 +3,26 @@
     "main": {
       "type": "sg-collections-landing",
       "blocks": {
-        "price_under_1000": {
+        "price_under_500": {
           "type": "price_range",
           "settings": {
-            "label": "Under ₹1,000",
+            "label": "Under ₹500",
             "minimum_price": 0,
+            "maximum_price": 500
+          }
+        },
+        "price_500_1000": {
+          "type": "price_range",
+          "settings": {
+            "label": "₹500–₹1,000",
+            "minimum_price": 500,
             "maximum_price": 1000
           }
         },
         "price_1000_2500": {
           "type": "price_range",
           "settings": {
-            "label": "₹1,000 – ₹2,500",
+            "label": "₹1,000–₹2,500",
             "minimum_price": 1000,
             "maximum_price": 2500
           }
@@ -29,7 +37,8 @@
         }
       },
       "block_order": [
-        "price_under_1000",
+        "price_under_500",
+        "price_500_1000",
         "price_1000_2500",
         "price_over_2500"
       ],
