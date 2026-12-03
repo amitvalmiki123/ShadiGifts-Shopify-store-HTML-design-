@@ -19,8 +19,13 @@
   --sg-radius-medium: 16px;
   --sg-radius-large: 24px;
   --sg-radius-pill: 999px;
-  --sg-display: var(--font-heading--family, Georgia, serif);
-  --sg-body: var(--font-body--family, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif);
+  /* Match the exact Source Serif 4 / Inter stacks in the approved HTML reference. */
+  --font-body--family: 'Inter', Arial, sans-serif !important;
+  --font-subheading--family: 'Source Serif 4', Georgia, serif !important;
+  --font-heading--family: 'Source Serif 4', Georgia, serif !important;
+  --font-accent--family: 'Inter', Arial, sans-serif !important;
+  --sg-display: 'Source Serif 4', Georgia, serif;
+  --sg-body: 'Inter', Arial, sans-serif;
   --sg-content-width: 1600px;
 }
 
