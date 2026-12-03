@@ -94,25 +94,25 @@
       {
         "type": "font_picker",
         "id": "type_body_font",
-        "default": "poppins_n4",
+        "default": "inter_n4",
         "label": "t:options.body"
       },
       {
         "type": "font_picker",
         "id": "type_subheading_font",
-        "default": "poppins_n5",
+        "default": "source_serif_4_n6",
         "label": "t:options.subheading"
       },
       {
         "type": "font_picker",
         "id": "type_heading_font",
-        "default": "playfair_display_n7",
+        "default": "source_serif_4_n6",
         "label": "t:options.heading"
       },
       {
         "type": "font_picker",
         "id": "type_accent_font",
-        "default": "poppins_n7",
+        "default": "inter_n7",
         "label": "t:options.accent"
       },
       {
