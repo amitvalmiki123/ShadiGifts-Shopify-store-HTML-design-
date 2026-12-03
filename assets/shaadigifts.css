@@ -7308,16 +7308,17 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
   }
 }
 
-/* Desktop menu toggle, five-card collection panel, and refined drawer rhythm. */
+/* Desktop menu toggle, five-card collection panel, and refined drawer rhythm.
+   `.sg-native-header` is on `#header-component` itself, not inside it. */
 @media screen and (min-width: 990px) {
-  #header-component .sg-native-header .menu-list__trigger {
+  #header-component.sg-native-header .menu-list__trigger {
     display: inline-flex !important;
     flex-direction: row;
     align-items: center;
     gap: 6px !important;
   }
 
-  #header-component .sg-native-header .menu-list__trigger .menu-list__disclosure {
+  #header-component.sg-native-header .menu-list__trigger .menu-list__disclosure {
     position: static !important;
     display: inline-grid !important;
     width: 18px !important;
@@ -7336,15 +7337,17 @@ body:has(#MainContent :is(.sg-about-page, .sg-how-page, .sg-contact-page, .sg-co
     transition: color .18s ease, background-color .18s ease;
   }
 
-  #header-component .sg-native-header .menu-list__trigger .menu-list__disclosure:hover,
-  #header-component .sg-native-header .menu-list__trigger .menu-list__disclosure:focus-visible {
+  #header-component.sg-native-header .menu-list__trigger .menu-list__disclosure:hover,
+  #header-component.sg-native-header .menu-list__trigger .menu-list__disclosure:focus-visible {
     background: #f7eeea;
     color: #7a1230;
   }
 
-  #header-component .sg-native-header .menu-list__disclosure-icon {
+  #header-component.sg-native-header .menu-list__disclosure-icon {
+    display: block;
     width: 10px;
     height: 6px;
+    fill: currentColor;
   }
 
   #header-component .menu-list__submenu-inner {
