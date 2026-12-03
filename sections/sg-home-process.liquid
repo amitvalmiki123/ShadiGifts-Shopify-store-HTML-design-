@@ -1,0 +1,74 @@
+{%- liquid
+  assign sg_process_image_alt = section.settings.process_image_alt | default: section.settings.process_image.alt | default: 'A gifting specialist helping a family choose thoughtful wedding gifts'
+  assign sg_process_accessibility_label = section.settings.accessibility_label | default: 'How ShaadiGifts works'
+-%}
+<div class="sg-home-ref" id="sg-home-process-{{ section.id }}" data-sg-home-process {{ section.shopify_attributes }}>
+  <section class="sg-home-ref__container sg-home-ref__process" aria-labelledby="sg-home-process-heading-{{ section.id }}">
+    <h2 class="visually-hidden" id="sg-home-process-heading-{{ section.id }}">{{ sg_process_accessibility_label | escape }}</h2>
+    <div class="sg-home-ref__process-panel">
+      <figure class="sg-home-ref__process-photo">
+        {%- if section.settings.process_image != blank -%}
+          {{ section.settings.process_image | image_url: width: 1200 | image_tag: class: 'sg-home-ref__process-image', widths: '480, 720, 960, 1200', sizes: '(min-width: 1000px) 46vw, (min-width: 750px) 44vw, 100vw', loading: 'lazy', alt: sg_process_image_alt }}
+        {%- else -%}
+          <img class="sg-home-ref__process-image" src="{{ 'sg-home-consultation.jpg' | asset_url }}" alt="{{ sg_process_image_alt | escape }}" width="1536" height="512" loading="lazy">
+        {%- endif -%}
+      </figure>
+      <div class="sg-home-ref__process-steps" role="list">
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'promise' -%}
+            <article class="sg-home-ref__process-step" role="listitem" {{ block.shopify_attributes }}>
+              <span class="sg-home-ref__process-icon" aria-hidden="true">{% render 'sg-icon', name: block.settings.icon %}</span>
+              <h3>{{ block.settings.heading | escape }}</h3>
+              {%- if block.settings.description != blank -%}<p>{{ block.settings.description | escape }}</p>{%- endif -%}
+            </article>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "SG · Gifting promise",
+  "tag": "div",
+  "class": "section-wrapper sg-home-reference-section",
+  "max_blocks": 3,
+  "settings": [
+    { "type": "image_picker", "id": "process_image", "label": "Family consultation photograph" },
+    { "type": "text", "id": "process_image_alt", "label": "Photograph alt text", "default": "A gifting specialist helping a family choose thoughtful wedding gifts" },
+    { "type": "text", "id": "accessibility_label", "label": "Section accessibility label", "default": "How ShaadiGifts works" }
+  ],
+  "blocks": [
+    {
+      "type": "promise",
+      "name": "Gifting promise",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "cursor",
+          "options": [
+            { "value": "cursor", "label": "You choose" },
+            { "value": "gift", "label": "We pack" },
+            { "value": "truck", "label": "We deliver" }
+          ]
+        },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "You Choose" },
+        { "type": "textarea", "id": "description", "label": "Description", "default": "Explore and select from curated gifts" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "SG · Gifting promise",
+      "blocks": [
+        { "type": "promise", "settings": { "icon": "cursor", "heading": "You Choose", "description": "Explore and select from curated gifts" } },
+        { "type": "promise", "settings": { "icon": "gift", "heading": "We Pack", "description": "Premium, ready-to-gift packaging" } },
+        { "type": "promise", "settings": { "icon": "truck", "heading": "We Deliver", "description": "On time, anywhere you need" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

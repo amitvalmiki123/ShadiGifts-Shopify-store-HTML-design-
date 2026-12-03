@@ -14,6 +14,43 @@
         "hero_cta_link": "/pages/planner"
       }
     },
+    "sg_home_process": {
+      "type": "sg-home-process",
+      "blocks": {
+        "process_choose": {
+          "type": "promise",
+          "settings": {
+            "icon": "cursor",
+            "heading": "You Choose",
+            "description": "Explore and select from curated gifts"
+          }
+        },
+        "process_pack": {
+          "type": "promise",
+          "settings": {
+            "icon": "gift",
+            "heading": "We Pack",
+            "description": "Premium, ready-to-gift packaging"
+          }
+        },
+        "process_deliver": {
+          "type": "promise",
+          "settings": {
+            "icon": "truck",
+            "heading": "We Deliver",
+            "description": "On time, anywhere you need"
+          }
+        }
+      },
+      "block_order": [
+        "process_choose",
+        "process_pack",
+        "process_deliver"
+      ],
+      "settings": {
+        "process_image_alt": "A gifting specialist helping a family choose thoughtful wedding gifts"
+      }
+    },
     "sg_home_collections": {
       "type": "sg-home-collections",
       "blocks": {
@@ -165,9 +202,10 @@
   },
   "order": [
     "sg_home_hero",
+    "sg_home_process",
+    "sg_home_collections",
     "sg_home_occasion_promo",
     "sg_home_budget_promo",
-    "sg_home_collections",
     "sg_home_why_choose"
   ]
 }

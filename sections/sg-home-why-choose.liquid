@@ -9,6 +9,12 @@
 <div class="sg-home-ref" id="sg-home-why-{{ section.id }}" data-sg-home-why {{ section.shopify_attributes }}>
   <section class="sg-home-ref__container sg-home-ref__why" aria-labelledby="sg-home-ref-why-heading-{{ section.id }}">
     <div class="sg-home-ref__why-panel">
+      <svg class="sg-home-ref__why-leaf sg-home-ref__why-leaf--top-left" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+        <path d="M20 190C40 120 80 60 170 20M60 140c-20-10-30-30-28-50 20 4 32 20 28 50zM90 110c-20-6-34-24-34-44 22 2 36 18 34 44zM122 80c-16-8-24-26-20-44 20 6 28 22 20 44zM64 150c22-6 40 2 50 20-22 6-42 0-50-20zM96 118c22-4 40 4 48 22-22 4-40-2-48-22zM130 86c20-2 36 6 42 22-20 2-36-4-42-22z"/>
+      </svg>
+      <svg class="sg-home-ref__why-leaf sg-home-ref__why-leaf--bottom-right" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+        <path d="M20 190C40 120 80 60 170 20M60 140c-20-10-30-30-28-50 20 4 32 20 28 50zM90 110c-20-6-34-24-34-44 22 2 36 18 34 44zM122 80c-16-8-24-26-20-44 20 6 28 22 20 44zM64 150c22-6 40 2 50 20-22 6-42 0-50-20zM96 118c22-4 40 4 48 22-22 4-40-2-48-22zM130 86c20-2 36 6 42 22-20 2-36-4-42-22z"/>
+      </svg>
       <div class="sg-home-ref__why-photo">
         {%- if section.settings.why_image != blank -%}
           {{ section.settings.why_image | image_url: width: 700 | image_tag: class: 'sg-home-ref__why-image', widths: '320, 480, 600, 700', sizes: '(min-width: 1000px) 22vw, 36vw', loading: 'lazy', alt: sg_why_image_alt }}
